@@ -123,10 +123,10 @@
       wire('policy-wire','M319 14 C297 1 250 1 230 13')+
       wire('return','M230 73 C253 85 294 85 319 71')+
       '<text x="259" y="25" text-anchor="middle">π(o)</text><text x="259" y="69" text-anchor="middle">∇ₐQ</text>'+
-      '<image x="1" y="8" width="114" height="70" href="'+prefix+'-neighborhood.webp"/>'+
-      '<image x="148" y="13" width="95" height="60" href="'+prefix+'-critic.svg"/>'+
-      '<g data-inspect="'+branch+'"><rect x="273" y="16" width="158" height="55" fill="transparent"/><image x="273" y="18" width="58" height="50" href="'+prefix+'-membership.webp"/>'+
-      '<image x="336" y="18" width="95" height="50" href="'+prefix+'-rules.webp"/></g>'+
+      '<image x="1" y="8" width="114" height="70" data-src="'+prefix+'-neighborhood.webp"/>'+
+      '<image x="148" y="13" width="95" height="60" data-src="'+prefix+'-critic.svg"/>'+
+      '<g data-inspect="'+branch+'"><rect x="273" y="16" width="158" height="55" fill="transparent"/><image x="273" y="18" width="58" height="50" data-src="'+prefix+'-membership.webp"/>'+
+      '<image x="336" y="18" width="95" height="50" data-src="'+prefix+'-rules.webp"/></g>'+
       '<circle class="packet" r="3.5"/></svg></div>'+
       '<div class="pc-node-labels"><div><b class="replay-name"></b><small class="replay-meta"></small></div><div><b>Critic Q<sub>'+branch+'</sub></b><small class="critic-meta"></small></div><div><button class="pc-actor-zoom" type="button" data-inspect="'+branch+'"><span class="actor-name"></span> π<sub>'+branch+'</sub> ↗</button><small class="actor-meta"></small></div></div>';
     const paths=['.replay-wire',null,'.policy-wire','.return'].map(sel=>{
@@ -136,6 +136,20 @@
     return {host,paths,dot:host.querySelector('.packet')};
   }
   for(const b of ['B','K'])loopArt.push(buildCircuit(b));
+  function loadCircuitImages(){
+    for(const img of document.querySelectorAll('.pc-circuit image[data-src]')){
+      img.setAttribute('href',img.dataset.src);
+      img.removeAttribute('data-src');
+    }
+  }
+  if('IntersectionObserver' in window){
+    const near=new IntersectionObserver(entries=>{
+      if(!entries.some(entry=>entry.isIntersecting))return;
+      near.disconnect();
+      loadCircuitImages();
+    },{rootMargin:'350px 0px'});
+    near.observe($('.pc-system'));
+  }else loadCircuitImages();
   function paintLoop() {
     const i=state.phase, progress=Math.min(1,phaseClock/phaseLength[i]);
     for(const art of loopArt){

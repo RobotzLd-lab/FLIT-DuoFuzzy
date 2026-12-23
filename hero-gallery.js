@@ -17,6 +17,12 @@
     }))
   );
   const panels = recordings.map(({id, planner}) => {
+    // The initial three cards are present even before deferred scripts run.
+    const existing = rail.querySelector('[data-recording="' + id + '"]');
+    if (existing) {
+      rail.append(existing);
+      return existing;
+    }
     const panel = document.createElement('button');
     panel.type = 'button';
     panel.className = 'fl-cover-panel';
@@ -45,7 +51,10 @@
   let nextClip;
   let animation;
   let warmTimer;
-  const clipUrl = i => recordings[i].mediaBase + '.gif';
+  const compact = matchMedia('(max-width:480px)');
+  const streamBase = i => 'assets/editorial/stream/' + recordings[i].id;
+  const useVideo = !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.42E01E"');
+  const clipUrl = i => useVideo ? streamBase(i) + '.mp4' : recordings[i].mediaBase + '.gif';
 
   function discardNext() {
     nextClip?.controller.abort();
@@ -54,11 +63,11 @@
 
   function warmNext() {
     const network = navigator.connection;
-    if (!inView || document.hidden || reducedMotion.matches || network?.saveData ||
+    if (!useVideo || !inView || document.hidden || reducedMotion.matches || network?.saveData ||
         ['slow-2g', '2g', '3g'].includes(network?.effectiveType) || location.protocol === 'file:') return;
     const target = (index + 1) % recordings.length;
     const controller = new AbortController();
-    // Keep at most one compressed GIF. A fresh URL starts it at frame zero.
+    // Keep at most one buffered clip. A fresh URL starts it at frame zero.
     const data = fetch(clipUrl(target), {signal:controller.signal, priority:'low'})
       .then(response => response.ok ? response.blob() : null)
       .catch(() => null);
@@ -68,7 +77,7 @@
   let swiped = false;
 
   function poster(i, pose = 'start') {
-    return recordings[i].mediaBase + '-' + pose + '.gif';
+    return streamBase(i) + '-' + pose + '.webp';
   }
 
   function layout() {
@@ -78,9 +87,16 @@
       panel.dataset.offset = String(Math.max(-3, Math.min(3, offset)));
       panel.inert = Math.abs(offset) > 2;
       panel.setAttribute('aria-pressed', String(offset === 0));
-      if (Math.abs(offset) < 3) {
+      if (Math.abs(offset) <= (compact.matches ? 1 : 2)) {
         const still = poster(i, offset < 0 ? 'goal' : 'start');
-        if (panel.firstChild.getAttribute('src') !== still) panel.firstChild.src = still;
+        const image = panel.firstChild;
+        if (image.getAttribute('src') !== still) {
+          image.onerror = () => {
+            image.onerror = null;
+            image.src = recordings[i].mediaBase + (offset < 0 ? '-goal.gif' : '-start.gif');
+          };
+          image.src = still;
+        }
       }
     });
     localize();
@@ -105,8 +121,10 @@
     clearTimeout(cycleTimer);
     if (selected == null || nextClip?.target !== selected) discardNext();
     if (animation) {
-      animation.onload = animation.onerror = null;
+      animation.onload = animation.onerror = animation.onplaying = animation.onended = null;
+      if (animation instanceof HTMLVideoElement) animation.pause();
       animation.removeAttribute('src');
+      if (animation instanceof HTMLVideoElement) animation.load();
       animation.remove();
       animation = null;
     }
@@ -115,38 +133,75 @@
   }
 
   function atEnd() {
-    if (!hovering && !rail.matches(':focus-visible') && !rail.querySelector(':focus-visible') && !reducedMotion.matches) move(1);
-    else cycleTimer = setTimeout(atEnd, recordingDurationMs);
+    if (navigator.connection?.saveData || reducedMotion.matches) return;
+    if (!hovering && !rail.matches(':focus-visible') && !rail.querySelector(':focus-visible')) {
+      move(1);
+    } else if (animation instanceof HTMLVideoElement) {
+      animation.play().catch(() => {});
+    } else {
+      cycleTimer = setTimeout(atEnd, recordingDurationMs);
+    }
   }
 
-  async function startClip() {
+  async function startClip(manual = false) {
     if (!inView || document.hidden) return;
+    if (!manual && (reducedMotion.matches || navigator.connection?.saveData)) return;
     const token = ++generation;
     const panel = panels[index];
+    // Let the selected still paint before starting a large transfer.
+    if (!manual) {
+      await panel.firstChild.decode().catch(() => {});
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (generation !== token) return;
+    }
     if (nextClip?.target === index) {
       const blob = await nextClip.data;
       if (generation !== token) return;
       nextClip = null;
       if (blob) activeURL = URL.createObjectURL(blob);
     }
-    // Leave the poster underneath while the browser decodes arriving GIF frames.
-    const img = animation = new Image(288, 512);
-    img.alt = '';
-    img.draggable = false;
-    img.style.cssText = 'position:absolute;inset:0';
-    img.fetchPriority = 'high';
-    img.onload = () => {
+    function playGif() {
       if (generation !== token) return;
-      cycleTimer = setTimeout(atEnd, recordingDurationMs);
-      warmTimer = setTimeout(warmNext, 650);
+      const img = animation = new Image(288, 512);
+      img.alt = '';
+      img.draggable = false;
+      img.style.cssText = 'position:absolute;inset:0';
+      img.onload = () => {
+        if (generation !== token) return;
+        cycleTimer = setTimeout(atEnd, recordingDurationMs);
+      };
+      img.onerror = () => {
+        if (generation !== token) return;
+        img.remove();
+        cycleTimer = setTimeout(atEnd, recordingDurationMs);
+      };
+      img.src = recordings[index].mediaBase + '.gif';
+      panel.insertBefore(img, panel.lastChild);
+    }
+    if (!useVideo) return playGif();
+    const video = animation = document.createElement('video');
+    video.muted = true;
+    video.playsInline = true;
+    video.setAttribute('aria-hidden', 'true');
+    video.style.visibility = 'hidden';
+    video.onplaying = () => {
+      video.style.visibility = '';
+      // Warm at most one successor, after current playback is established.
+      video.onplaying = null;
+      warmTimer = setTimeout(warmNext, 4500);
     };
-    img.onerror = () => {
-      if (generation !== token) return;
-      img.remove();
-      cycleTimer = setTimeout(atEnd, recordingDurationMs);
+    video.onended = atEnd;
+    video.onerror = () => {
+      if (generation !== token || animation !== video) return;
+      video.remove();
+      clearTimeout(warmTimer);
+      discardNext();
+      playGif();
     };
-    img.src = activeURL || clipUrl(index);
-    panel.insertBefore(img, panel.lastChild);
+    video.src = activeURL || clipUrl(index);
+    panel.insertBefore(video, panel.lastChild);
+    // A browser that blocks autoplay can still play on a click of the active card.
+    video.play().catch(() => {});
   }
 
   function move(step) {
@@ -154,13 +209,17 @@
   }
 
   function show(selected) {
-    if (selected === index) return;
+    if (selected === index) {
+      if (!animation) { stopClip(); startClip(true); }
+      else if (animation instanceof HTMLVideoElement && animation.paused) animation.play().catch(() => {});
+      return;
+    }
     const hadKeyboardFocus = rail.querySelector(':focus-visible');
     stopClip(selected);
     index = selected;
     layout();
     if (hadKeyboardFocus) panels[index].focus({preventScroll:true});
-    startClip();
+    startClip(true);
   }
 
   function updateVisibility(visible) {
@@ -225,6 +284,8 @@
     }
   });
   rail.addEventListener('pointercancel', () => { touchX = touchY = undefined; });
+  compact.addEventListener('change', layout);
+  reducedMotion.addEventListener('change', () => updateVisibility(inView));
   window.addEventListener('flit-language', localize);
   document.addEventListener('visibilitychange', () => updateVisibility(inView));
   layout();

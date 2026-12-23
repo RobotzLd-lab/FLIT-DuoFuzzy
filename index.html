@@ -6,10 +6,20 @@
  <meta name="description" content="Explore FLIT*, a motion planner with a learned duo-branch fuzzy policy for batch and neighbor decisions. Interactive method, training, benchmarks and robot experiments.">
  <title>FLIT* — Duo-Branch Fuzzy System via DDPG with Shared Rewards for Batch and Neighbor Decisions in Motion Planning</title>
  <link rel="icon" href="assets/editorial/mark.svg?v=duo-branch" type="image/svg+xml">
- <link rel="preload" as="image" href="assets/editorial/aloha-origin/flit-start.gif" fetchpriority="high">
+ <link rel="stylesheet" href="flit.css?v=fast1">
+ <link rel="preload" as="image" href="assets/editorial/stream/aloha-flit-start.webp" fetchpriority="high">
  <link rel="preload" href="assets/editorial/geist.woff2" as="font" type="font/woff2" crossorigin>
- <link rel="stylesheet" href="flit.css?v=navcode2"><link rel="stylesheet" href="method.css?v=stable1"><link rel="stylesheet" href="training.css?v=episode1"><link rel="stylesheet" href="results.css?v=stable1">
- <script defer src="flit.js?v=navcode2"></script><script defer src="hero-art.js?v=hero-clean"></script><script defer src="hero-gallery.js?v=load1"></script><script defer src="method.js?v=stable1"></script><script defer src="training.js?v=episode1"></script><script defer src="results.js?v=sim-buffer1"></script>
+ <link rel="stylesheet" href="method.css?v=stable1">
+ <link rel="stylesheet" href="training.css?v=episode1">
+ <link rel="stylesheet" href="results.css?v=stable1">
+ <script defer fetchpriority="high" src="hero-gallery.js?v=fast1"></script>
+ <link rel="preload" as="image" href="assets/editorial/stream/aloha-rrtc-goal.webp" media="(min-width:481px)">
+ <link rel="preload" as="image" href="assets/editorial/stream/aloha-fit-start.webp" media="(min-width:481px)">
+ <script defer src="flit.js?v=fast1"></script>
+ <script defer src="hero-art.js?v=hero-clean"></script>
+ <script defer src="method.js?v=stable1"></script>
+ <script defer src="training.js?v=fast1"></script>
+ <script defer src="results.js?v=fast1"></script>
 </head>
 <body>
  <a class="fl-skip" href="#main" data-en="Skip to content" data-zh="跳到正文">Skip to content</a>
@@ -31,7 +41,11 @@
       <h2 data-en="On the robots" data-zh="实机现场">On the robots</h2>
      </div>
      <div class="fl-shelf">
-      <div id="fl-rail" class="fl-rail" role="region" tabindex="0" aria-label="Robot motion sequences"></div>
+      <div id="fl-rail" class="fl-rail" role="region" tabindex="0" aria-label="Robot motion sequences">
+       <button class="fl-cover-panel" type="button" data-recording="aloha-flit" data-offset="0"><img src="assets/editorial/stream/aloha-flit-start.webp" alt="" width="288" height="512" draggable="false"><span class="fl-film-name">FLIT*</span></button>
+       <button class="fl-cover-panel" type="button" data-recording="g1-flit" data-offset="1"><img src="assets/editorial/stream/g1-flit-start.webp" alt="" width="288" height="512" draggable="false"><span class="fl-film-name">FLIT*</span></button>
+       <button class="fl-cover-panel" type="button" data-recording="g1-rrtc" data-offset="-1"><img src="assets/editorial/stream/g1-rrtc-goal.webp" alt="" width="288" height="512" draggable="false"><span class="fl-film-name">RRT-Connect</span></button>
+      </div>
       <button type="button" class="fl-page-arrow" id="fl-rail-prev" aria-controls="fl-rail" aria-label="Previous recording">←</button>
       <button type="button" class="fl-page-arrow" id="fl-rail-next" aria-controls="fl-rail" aria-label="Next recording">→</button>
      </div>
@@ -149,7 +163,7 @@
  <section id="video" class="fl-video" aria-labelledby="video-title">
   <h2 id="video-title" data-en="FLIT∗ Motion Planning — Supplemental Material" data-zh="FLIT∗ 运动规划 — 补充材料">FLIT∗ Motion Planning — Supplemental Material</h2>
   <video controls playsinline preload="none" width="1920" height="1080" aria-labelledby="video-title"
-    poster="assets/flit-motion-planning.jpg?v=f05edbbd6aad" src="assets/flit-motion-planning.mp4?v=6d025db22303"></video>
+    data-poster="assets/flit-motion-planning.jpg?v=f05edbbd6aad" src="assets/flit-motion-planning.mp4?v=6d025db22303"></video>
  </section>
  <section id="paper" class="fl-paper"><div class="fl-paper-inner">
   <a href="assets/FLIT.pdf?v=3eb401b577be" target="_blank" rel="noopener" class="fl-cover" aria-label="Open manuscript PDF"><img src="assets/editorial/manuscript.jpg?v=8725199e237d" loading="lazy" width="420" height="544" alt="First page of the FLIT* manuscript"></a>

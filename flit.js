@@ -6,6 +6,17 @@
  // The local Python server returns full files even for byte-range requests.
  // Buffer the MP4 near the viewport so native seeking works without a restart.
  const movie=one('#video video');
+ if(movie){
+   const poster=()=>{movie.poster=movie.dataset.poster};
+   if('IntersectionObserver' in window){
+     const preview=new IntersectionObserver(entries=>{
+       if(!entries.some(entry=>entry.isIntersecting))return;
+       preview.disconnect();
+       poster();
+     },{rootMargin:'1000px 0px'});
+     preview.observe(movie);
+   }else poster();
+ }
  if(movie && ['127.0.0.1','localhost'].includes(location.hostname)){
    const prepareMovie=async()=>{
      try{

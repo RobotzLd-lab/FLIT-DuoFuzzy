@@ -191,7 +191,8 @@ body:lang(zh-CN) .fl-motive h2,body:lang(zh-CN) .fl-paper h2{line-height:1.17;le
   box-shadow:0 7px 20px #03061178; backface-visibility:hidden;
   transition:transform .46s cubic-bezier(.22,.72,.28,1),filter .42s,opacity .36s;
 }
-.fl-cover-panel img { display:block; height:100%; width:100%; object-fit:cover; pointer-events:none; transition:filter .42s; }
+.fl-cover-panel video { position:absolute; inset:0; }
+.fl-cover-panel :is(img,video) { display:block; height:100%; width:100%; object-fit:cover; pointer-events:none; transition:filter .42s; }
 .fl-film-name {
   position:absolute; inset:auto 0 0; padding:1.3em .36em .48em; pointer-events:none;
   color:#fff; background:linear-gradient(transparent,#111828e8);

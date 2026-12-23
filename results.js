@@ -95,7 +95,7 @@
   function benchmarks() {
     const {scene,dimension}=settings, task=scene+dimension, data=rows[task];
     const time=scenes[scene][2][dimensions.indexOf(dimension)];
-    const geometryButtons=Object.keys(scenes).map(key=>'<button type="button" data-scene="'+key+'" aria-pressed="'+(key===scene)+'"><span class="rx-map-disc"><img width="48" height="48" src="'+files+'scenes/scene-'+key+'.svg" alt=""></span><span class="rx-map-name">'+sceneName(key)+'</span></button>').join("");
+    const geometryButtons=Object.keys(scenes).map(key=>'<button type="button" data-scene="'+key+'" aria-pressed="'+(key===scene)+'"><span class="rx-map-disc"><img loading="lazy" width="48" height="48" src="'+files+'scenes/scene-'+key+'.svg" alt=""></span><span class="rx-map-name">'+sceneName(key)+'</span></button>').join("");
     const title=sceneName(scene)+" · "+dimension+"D";
     return '<div class="rx-head"><h3>'+tr("Simulation benchmarks","仿真基准实验")+'</h3><p class="rx-bench-summary"><span>'+tr("Four layouts in 4D, 8D and 16D, with 100 runs per planner per task.","四种布局均测试 4、8、16 维，每项任务中每个规划器运行 100 次。")+'</span><span class="rx-summary-compact">'+tr("4 maps · 4/8/16D · 100 runs/planner/task","4 种布局 · 4/8/16D · 100 次/规划器/任务")+'</span></p></div>'+
       '<div class="rx-controls"><div class="rx-scenes" role="group" aria-label="'+tr("Geometry","几何布局")+'">'+geometryButtons+'</div>'+dimensionPicker()+'</div>'+
@@ -123,7 +123,7 @@
   }
   function simulationSceneButtons(selected) {
     return '<div class="rx-scene-field"><span id="rx-switch-label">'+tr("Switch scene","切换场景")+'</span><div class="rx-map-switcher" role="group" aria-labelledby="rx-switch-label">'+Object.keys(scenes).map(id=>
-      '<button type="button" data-map="'+id+'" aria-pressed="'+(id===selected)+'"><img width="38" height="38" src="'+files+'scenes/scene-'+id+'.svg" alt=""><span>'+sceneName(id)+'</span></button>'
+      '<button type="button" data-map="'+id+'" aria-pressed="'+(id===selected)+'"><img loading="lazy" width="38" height="38" src="'+files+'scenes/scene-'+id+'.svg" alt=""><span>'+sceneName(id)+'</span></button>'
     ).join("")+'</div></div>';
   }
   function gallery(scene,robot) {
@@ -159,7 +159,7 @@
     return ["aloha-eit","aloha-rrtc","aloha-row"].includes(key)?robotRevision+"-r2":robotRevision;
   }
   function posterUrl(key,simulation){
-    return files+(simulation?"frames/"+key+"-start.webp":"media/"+key+".jpg"+robotRevision);
+    return simulation ? files+"frames/"+key+"-start.webp" : "assets/editorial/stream/"+key+"-start.webp";
   }
   function originalUrl(key,simulation){
     return files+"original/"+key+".gif"+(simulation?"":playbackRevision(key));
@@ -538,32 +538,55 @@
   }
   const nativeRobots=!!document.createElement("video").canPlayType('video/mp4; codecs="avc1.640028"');
   const galleries=new Map();
+  // A smooth jump to a later section should not start every intervening player.
+  let lastScroll = -Infinity;
+  window.addEventListener("scroll",()=>{lastScroll=performance.now();},{passive:true});
+  function afterScroll(callback){
+    let timer;
+    function check(){
+      const remaining=130-(performance.now()-lastScroll);
+      if(remaining>0)timer=setTimeout(check,remaining);
+      else callback();
+    }
+    timer=setTimeout(check,80);
+    return ()=>clearTimeout(timer);
+  }
   function registerGallery(group){
     const area=root.querySelector('[data-gallery="'+group+'"]');
     const images=[...area.querySelectorAll("[data-gif]")];
     const native=group!=="simulation"&&nativeRobots;
     const player=native?new RobotPlayer(area,images,false):new FramePlayer(area,images);
     galleries.set(group,player);
-    const autoplay=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const autoplay=!matchMedia("(prefers-reduced-motion: reduce)").matches && !navigator.connection?.saveData;
     if("IntersectionObserver" in window&&(native||autoplay)){
       // Fetch just the first four compressed sheets before the simulation enters view.
       if(group==="simulation" && autoplay && !navigator.connection?.saveData){
+        let cancelWarmup;
         player.warmup=new IntersectionObserver(entries=>{
+          cancelWarmup?.();
           if(!entries[entries.length-1].isIntersecting)return;
-          player.warmup.disconnect();
-          for(const img of images){
-            const first=new Image();
-            first.fetchPriority="low";
-            first.src=files+"frames/"+img.dataset.gif+"-0.webp";
-          }
+          cancelWarmup=afterScroll(()=>{
+            if(!area.isConnected||player.state!=="idle"||document.hidden)return;
+            player.warmup.disconnect();
+            for(const img of images){
+              const first=new Image();
+              first.fetchPriority="low";
+              first.src=files+"frames/"+img.dataset.gif+"-0.webp";
+            }
+          });
         },{rootMargin:"450px 0px"});
         player.warmup.observe(area.querySelector(".rx-filmstrip"));
       }
+      let cancelStart;
       player.observer=new IntersectionObserver(entries=>{
         const visible=entries[entries.length-1].isIntersecting;
         if(native)player.inView=visible;
-        if(visible&&autoplay&&player.state==="idle")player.restart();
-        else if(native)player.syncPlayback();
+        cancelStart?.();
+        if(visible&&autoplay&&player.state==="idle"){
+          cancelStart=afterScroll(()=>{
+            if(area.isConnected&&player.state==="idle")player.restart();
+          });
+        }else if(native)player.syncPlayback();
       },{threshold:0});
       player.observer.observe(area.querySelector(".rx-filmstrip"));
     }
@@ -578,7 +601,7 @@
     const simulation=Boolean(scenes[scene]),group=galleries.get(simulation?"simulation":scene);
     const title=clipTitle(file);
     dialog.querySelector("h3").textContent=title;img.alt=title;img.dataset.gif=file;
-    img.src=posterUrl(file,simulation);
+    img.src=simulation?posterUrl(file,true):files+"media/"+file+".jpg"+robotRevision;
     dialog.querySelector(".rx-solve-slot").hidden=!simulation;
     dialog.querySelector("a").href=originalUrl(file,simulation);
     enlarged=button;dialog.showModal();
