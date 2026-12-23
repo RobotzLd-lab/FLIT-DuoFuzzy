@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="theme-color" content="#11182b">
+ <meta name="description" content="Explore FLIT*, a motion planner with a learned duo-branch fuzzy policy for batch and neighbor decisions. Interactive method, training, benchmarks and robot experiments.">
+ <title>FLIT* — Duo-Branch Fuzzy System via DDPG with Shared Rewards for Batch and Neighbor Decisions in Motion Planning</title>
+ <link rel="icon" href="assets/editorial/mark.svg?v=duo-branch" type="image/svg+xml">
+ <link rel="preload" as="image" href="assets/editorial/aloha-origin/flit-start.gif" fetchpriority="high">
+ <link rel="preload" href="assets/editorial/geist.woff2" as="font" type="font/woff2" crossorigin>
+ <link rel="stylesheet" href="flit.css?v=navcode2"><link rel="stylesheet" href="method.css?v=stable1"><link rel="stylesheet" href="training.css?v=episode1"><link rel="stylesheet" href="results.css?v=stable1">
+ <script defer src="flit.js?v=navcode2"></script><script defer src="hero-art.js?v=hero-clean"></script><script defer src="hero-gallery.js?v=load1"></script><script defer src="method.js?v=stable1"></script><script defer src="training.js?v=episode1"></script><script defer src="results.js?v=sim-buffer1"></script>
+</head>
+<body>
+ <a class="fl-skip" href="#main" data-en="Skip to content" data-zh="跳到正文">Skip to content</a>
+ <header class="fl-nav" id="topnav"><div class="fl-nav-inner">
+   <a href="#overview" class="fl-logo" aria-label="FLIT* overview"><img class="fl-monogram" src="assets/editorial/mark.svg?v=duo-branch" width="27" height="27" alt="">FLIT<span>∗</span></a>
+   <nav aria-label="Main navigation"><a href="#method" data-en="Method" data-zh="算法">Method</a><a href="#learning" data-en="Learning" data-zh="学习">Learning</a><a href="#results" data-en="Experiments" data-zh="实验">Experiments</a><a href="#video" data-en="Video" data-zh="视频">Video</a><a href="#paper" data-en="Paper" data-zh="论文">Paper</a></nav>
+   <div class="fl-nav-end"><a class="fl-github" href="https://github.com/RobotzLd-lab/FLIT-DuoFuzzy" target="_blank" rel="noopener" title="GitHub · FLIT-DuoFuzzy" ><svg width="24" height="24" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span data-en="Code" data-zh="代码">Code</span></a><button id="fl-lang" type="button" lang="zh-CN" aria-label="切换到中文" title="切换到中文"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 13 6.5 2 11 13M3.5 9.5h6M16.5 8v3M11 11h11M20 11c-1.1 5-4.3 8.6-10 11M13 14c1.6 3.4 4.6 6.1 9 8"/></svg></button><a class="fl-nav-pdf" href="assets/FLIT.pdf?v=3eb401b577be" target="_blank" rel="noopener" data-en="Paper PDF" data-zh="论文 PDF">Paper PDF</a></div>
+ </div><div class="fl-scroll-meter" aria-hidden="true"></div></header>
+ <main id="main">
+ <section id="overview" class="fl-hero" aria-labelledby="fl-name">
+   <canvas id="fl-network" aria-hidden="true"></canvas>
+   <div class="fl-hero-inner">
+    <div class="fl-hero-heading">
+      <h1 id="fl-name">FLIT<span>∗</span></h1>
+      <p class="fl-fullname">Fuzzy Learning Informed Trees</p>
+    </div>
+    <div class="fl-field">
+     <div class="fl-field-head">
+      <h2 data-en="On the robots" data-zh="实机现场">On the robots</h2>
+     </div>
+     <div class="fl-shelf">
+      <div id="fl-rail" class="fl-rail" role="region" tabindex="0" aria-label="Robot motion sequences"></div>
+      <button type="button" class="fl-page-arrow" id="fl-rail-prev" aria-controls="fl-rail" aria-label="Previous recording">←</button>
+      <button type="button" class="fl-page-arrow" id="fl-rail-next" aria-controls="fl-rail" aria-label="Next recording">→</button>
+     </div>
+     <button type="button" id="fl-shuffle" aria-controls="fl-rail">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h2.4c3 0 4.5 3 6.6 6s3.6 6 6.6 6H21m-3-3 3 3-3 3M3 18h2.4c2.1 0 3.4-1.6 4.8-3.6m3.6-4.8C15.2 7.6 16.5 6 18.6 6H21m-3-3 3 3-3 3"/></svg>
+      <span data-en="Shuffle" data-zh="随机切换">Shuffle</span>
+     </button>
+    </div>
+    <div class="fl-hero-copy">
+      <p class="fl-lead" data-en="FLIT* reads sampling outcomes with a duo-branch fuzzy policy trained by DDPG on shared path rewards." data-zh="FLIT* 用双分支模糊策略解读采样结果。两个分支通过 DDPG 训练，共享路径奖励。">FLIT* reads sampling outcomes with a duo-branch fuzzy policy trained by DDPG on shared path rewards.</p>
+      <dl class="fl-branch-summary">
+       <div><dt>B</dt><dd data-en="Mean invalid ratio along the path → batch size" data-zh="沿途无效比例均值 → 有效样本批量">Mean invalid ratio along the path → batch size</dd></div>
+       <div><dt>K</dt><dd data-en="Local invalid ratio → neighbor count" data-zh="顶点邻域无效比例 → 近邻请求数">Local invalid ratio → neighbor count</dd></div>
+      </dl>
+      <div class="fl-resources" role="group" aria-label="Project resources">
+       <a href="assets/FLIT.pdf?v=3eb401b577be" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6M9 16h6"/></svg><span data-en="Paper PDF" data-zh="论文 PDF">Paper PDF</span></a>
+       <a href="https://github.com/RobotzLd-lab/FLIT-DuoFuzzy" target="_blank" rel="noopener"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.87c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span data-en="Code" data-zh="代码">Code</span></a>
+       <a href="#rx-benchmark"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/></svg><span data-en="Data" data-zh="数据">Data</span></a>
+       <a href="#video"><span class="fl-triangle" aria-hidden="true"></span><span data-en="Video" data-zh="视频">Video</span></a>
+      </div>
+    </div>
+   </div>
+ </section>
+ <section id="motivation" class="fl-motive"><div class="fl-motive-inner">
+  <div class="fl-motive-copy">
+   <h2 data-en="What does the sampling region hide?" data-zh="相同的采样范围，里面有什么不同？">What does the sampling region hide?</h2>
+   <p data-en="The same 120 points fall inside both ellipses. Change the obstacles and a different share of those samples becomes invalid." data-zh="两个椭圆中放入相同的 120 个采样点。障碍物的位置一变，无效样本所占的比例也随之改变。">The same 120 points fall inside both ellipses. Change the obstacles and a different share of those samples becomes invalid.</p>
+   <button class="fl-light-button" id="fl-draw" type="button"><i class="fl-triangle" aria-hidden="true"></i><span data-en="Compare the samples" data-zh="对照采样记录">Compare the samples</span></button>
+  </div>
+  <div class="fl-pair"><div class="fl-maps">
+   <figure>
+    <div class="fl-map-surface"><canvas id="fl-open-map" role="img" aria-label="Samples in the open region"></canvas></div>
+    <figcaption><b data-en="Open region" data-zh="开阔区域">Open region</b>
+     <div class="fl-ratio-line"><span class="fl-formula" role="img" aria-label="G equals invalid samples divided by all samples"><i>G</i><span>=</span><span class="fl-frac"><span><em>×</em></span><span><u>●</u> + <em>×</em></span></span></span><span class="fl-equals" aria-hidden="true">=</span><strong class="fl-ratio" id="fl-open-ratio">—</strong></div>
+     <span class="fl-count" id="fl-open-count"></span>
+    </figcaption>
+   </figure>
+   <figure>
+    <div class="fl-map-surface"><canvas id="fl-wall-map" role="img" aria-label="The same samples at the narrow opening"></canvas></div>
+    <figcaption><b data-en="Narrow opening" data-zh="狭窄开口">Narrow opening</b>
+     <div class="fl-ratio-line"><span class="fl-formula" role="img" aria-label="G equals invalid samples divided by all samples"><i>G</i><span>=</span><span class="fl-frac"><span><em>×</em></span><span><u>●</u> + <em>×</em></span></span></span><span class="fl-equals" aria-hidden="true">=</span><strong class="fl-ratio" id="fl-wall-ratio">—</strong></div>
+     <span class="fl-count" id="fl-wall-count"></span>
+    </figcaption>
+   </figure>
+  </div><p class="fl-motive-note"><i class="fl-sample-key" aria-hidden="true">●</i> <span data-en="Valid sample" data-zh="有效样本">Valid sample</span><i class="fl-sample-key" aria-hidden="true">×</i> <span data-en="Invalid sample" data-zh="无效样本">Invalid sample</span><span class="fl-ratio-key"><i>G</i> <span data-en="Global invalid-sample ratio" data-zh="全局无效采样比例">Global invalid-sample ratio</span></span></p></div>
+ </div></section>
+ <section id="method"></section>
+ <section id="learning">
+<article id="flit-path-credit" aria-labelledby="pc-training-title">
+  <header class="pc-head">
+    <div class="pc-brand"><i>FLIT<span>∗</span></i><span data-word="learning">Duo-branch learning</span></div>
+    <h2 id="pc-training-title" data-word="title">Learning from path improvements</h2>
+  </header>
+  <div class="pc-switch" role="group" aria-label="Path event">
+    <button type="button" data-event="initial" aria-pressed="true"><span class="pc-event-mark" aria-hidden="true"></span><span data-word="initial">Initial path</span></button>
+    <button type="button" data-event="shorter" aria-pressed="false"><span class="pc-event-mark diamond" aria-hidden="true"></span><span data-word="shorter">Shorter path</span></button>
+  </div>
+  <div class="pc-layout">
+    <section class="pc-episode">
+      <div class="pc-column-head"><h3 data-word="episode">Planning episode</h3><button type="button" class="pc-episode-run"></button></div>
+      <div class="pc-episode-body">
+      <figure class="pc-map">
+        <svg viewBox="0 0 340 172" role="img" aria-labelledby="pc-map-title">
+          <title id="pc-map-title">Validated path in an illustrative planning scene</title>
+          <defs><pattern id="pc-coordinate-grid" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r=".8" fill="#829c91"/></pattern></defs>
+          <rect width="340" height="172" fill="url(#pc-coordinate-grid)" opacity=".52"/>
+          <g fill="#c5cec6" stroke="#9faa9e" stroke-width=".8">
+            <path d="M21 49h26v27H21z M99 54h76v65H99z M207 151h43v21h-43z M269 100h40v21h-40z M205 0h25v12h-25z"/>
+          </g>
+          <g class="pc-search-tree" aria-hidden="true"></g>
+          <g class="pc-batch-dots" aria-hidden="true"></g>
+          <g class="pc-query" aria-hidden="true"></g>
+          <polyline class="pc-old-route" points="" visibility="hidden"/>
+          <polyline class="pc-route" points=""/>
+          <circle cx="24" cy="137" r="4.6" fill="#fffdf7" stroke="#17293c" stroke-width="2"/>
+          <path d="M309 32l6 6-6 6-6-6z" fill="#17293c"/>
+          <g class="pc-map-text"><text x="14" y="159" data-word="start">Start</text><text x="309" y="23" text-anchor="middle" data-word="goal">Goal</text></g>
+        </svg>
+        <figcaption><span class="pc-batch-key"><b></b><span data-word="batchSamples">Batch samples</span></span><span class="pc-query-key"><b></b><span data-word="neighbors">Neighbor query</span></span>
+        <span class="pc-path-key"><span><i class="pc-search-key"></i><span data-word="tree">Search trees</span></span><span class="pc-current-key"><i class="pc-sample-line"></i><span data-word="validated">Validated path</span></span><span class="pc-previous-key" hidden><i class="pc-sample-line old"></i><span data-word="previous">Previous path</span></span></span></figcaption>
+      </figure>
+      <div class="pc-time-header"><h4 data-word="clock">Decision timeline</h4><span class="pc-unit" data-word="scrub">Click or drag ↔</span></div>
+      <div class="pc-clock">
+        <div class="pc-rail-labels" aria-hidden="true"><span>B</span><span>K</span></div>
+        <div class="pc-rails">
+          <div class="pc-pin" aria-hidden="true"><strong></strong></div>
+          <div class="pc-track" data-rail="B"></div><div class="pc-track" data-rail="K"></div>
+          <div class="pc-axis" aria-hidden="true"><span style="left:0">0</span><span style="left:33.3333%">80</span><span style="left:66.6667%">160</span><span style="left:100%">240 ms</span><i class="pc-axis-event" style="left:33.3333%"></i><i class="pc-axis-event diamond" style="left:83.3333%"></i></div>
+          <input class="pc-scrub" type="range" min="0" max="240" step="1" value="80" aria-label="Planning time in milliseconds"/>
+        </div>
+      </div>
+      <div class="pc-receipt"><span class="pc-receipt-title"></span><span class="pc-receipt-b"></span><span class="pc-receipt-k"></span></div>
+      </div>
+    </section>
+    <section class="pc-system">
+      <div class="pc-column-head"><h3 data-word="system">Duo-branch training loop</h3></div>
+      <div class="pc-lab">
+        <div class="pc-lab-head"><span><b>DDPG</b> <span class="pc-when" data-word="after">After the episode</span></span>
+          <button type="button" class="pc-run"></button></div>
+        <div class="pc-lab-lane" data-loop="B"></div>
+        <div class="pc-lab-lane" data-loop="K"></div>
+        <div class="pc-phases" role="group">
+          <button type="button" data-phase="0"></button><button type="button" data-phase="1"></button>
+          <button type="button" data-phase="2"></button><button type="button" data-phase="3"></button>
+        </div>
+        <div class="pc-step-copy"></div>
+      </div>
+    </section>
+  </div>
+  <dialog class="pc-inspect" aria-labelledby="pc-inspect-title"><header><h3 id="pc-inspect-title"></h3><button class="pc-close" type="button" data-word="close">Close</button></header><div class="pc-originals"><figure><img class="pc-inspect-mf" alt=""><figcaption data-word="membership">Local membership functions</figcaption></figure><figure><img class="pc-inspect-rules" alt=""><figcaption data-word="ruleCaption">27 TSK rules</figcaption></figure></div><p data-word="sourceFigure">FLIT* · Figure 1</p></dialog>
+  <p class="pc-live" role="status" aria-live="polite"></p>
+</article>
+ </section>
+ <section id="results"></section>
+ <section id="video" class="fl-video" aria-labelledby="video-title">
+  <h2 id="video-title" data-en="FLIT∗ Motion Planning — Supplemental Material" data-zh="FLIT∗ 运动规划 — 补充材料">FLIT∗ Motion Planning — Supplemental Material</h2>
+  <video controls playsinline preload="none" width="1920" height="1080" aria-labelledby="video-title"
+    poster="assets/flit-motion-planning.jpg?v=f05edbbd6aad" src="assets/flit-motion-planning.mp4?v=6d025db22303"></video>
+ </section>
+ <section id="paper" class="fl-paper"><div class="fl-paper-inner">
+  <a href="assets/FLIT.pdf?v=3eb401b577be" target="_blank" rel="noopener" class="fl-cover" aria-label="Open manuscript PDF"><img src="assets/editorial/manuscript.jpg?v=8725199e237d" loading="lazy" width="420" height="544" alt="First page of the FLIT* manuscript"></a>
+  <div class="fl-paper-text"><p class="fl-paper-label" data-en="Research manuscript" data-zh="研究论文">Research manuscript</p>
+  <h2>Duo-Branch Fuzzy System via DDPG with Shared Rewards for Batch and Neighbor Decisions in Motion Planning</h2>
+  <div class="fl-paper-actions"><a class="fl-primary" href="assets/FLIT.pdf?v=3eb401b577be" target="_blank" rel="noopener" data-en="Read the manuscript" data-zh="阅读论文">Read the manuscript</a><button type="button" class="fl-light-button" id="fl-cite" aria-expanded="false">BibTeX</button></div>
+  <div class="fl-citation" hidden><pre id="fl-bib">@misc{flit2026,
+  title = {{Duo-Branch Fuzzy System via DDPG with Shared Rewards for Batch and Neighbor Decisions in Motion Planning}},
+  year = {2026},
+  note = {Manuscript}
+}</pre><button type="button" id="fl-copy" data-en="Copy citation" data-zh="复制引用">Copy citation</button><span id="fl-copy-msg" role="status"></span></div>
+  </div>
+ </div></section>
+ </main>
+ <footer class="fl-footer"><span>FLIT∗</span><a href="#overview" data-en="Back to overview" data-zh="回到概览">Back to overview</a></footer>
+</body></html>
