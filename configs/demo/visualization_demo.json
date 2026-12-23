@@ -1,0 +1,69 @@
+{
+  "experiment": {
+    "executable": "visualization",
+    "planner": "defaultRRTConnect",
+    "context": "profileB2D",
+    "useOnlyThisConfig": false,
+    "seed": 160070,
+    "maxIterations": 240000,
+    "learnedStepsPerFrame": 64,
+    "showLearnedRules": true,
+    "loadDefaultPlannerConfig": true,
+    "precomputePlanningTimeSeconds": 0.21000000000000002,
+    "demoPlanningWindowSeconds": 0.2,
+    "plotCostAgainstTime": true,
+    "costPlotTimeMax": 0.2,
+    "replayFactor": 0.01
+  },
+  "planner": {
+    "defaultFLITstar": {
+      "options": {
+        "trainningModeOn": false
+      }
+    },
+    "defaultEITstar": {
+      "options": {
+        "batchSize": 75
+      }
+    },
+    "defaultFITstar": {
+      "options": {
+        "batchSize": 75
+      }
+    },
+    "defaultRRTConnect": {
+      "options": {
+        "maxEdgeLength": {
+          "2d": 0.6
+        }
+      }
+    }
+  },
+  "context": {
+    "ProfileB2D": {
+      "objective": "defaultPathLength",
+      "dimensions": 2,
+      "boundarySideLengths": [
+        1,
+        1
+      ],
+      "goalType": "GoalState",
+      "collisionCheckResolution": 5e-06
+    },
+    "ProfileB3D": {
+      "objective": "defaultPathLength",
+      "dimensions": 3,
+      "boundarySideLengths": [
+        1,
+        1,
+        1
+      ],
+      "goalType": "GoalState",
+      "collisionCheckResolution": 5e-06
+    },
+    "profileA2D": {},
+    "profileC2D": {},
+    "profileD2D": {},
+    "profileB2D": {}
+  }
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="129" height="22" viewBox="0 0 129 22" role="img" aria-label="Project website">
+  <title>Project website</title>
+  <rect width="129" height="22" rx="3" fill="#087c66"/>
+  <path d="M3 0H27V22H3Q0 22 0 19V3Q0 0 3 0Z" fill="#414850"/>
+  <g transform="translate(6 3)" fill="none" stroke="white" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="8" cy="8" r="6.5"/><ellipse cx="8" cy="8" rx="2.9" ry="6.5"/><path d="M1.5 8h13"/>
+  </g>
+  <text x="78" y="15" text-anchor="middle" font-family="Verdana, DejaVu Sans, sans-serif" font-size="11" fill="white">Project website</text>
+</svg>

@@ -1,0 +1,27 @@
+{
+  "data_type": "synthetic_illustration",
+  "trained_model_used": false,
+  "random_seed": 20261210,
+  "grid_shape": [
+    65,
+    65,
+    65
+  ],
+  "input_order": [
+    "G",
+    "branch_local_invalid_ratio",
+    "I"
+  ],
+  "color_ranges": {
+    "K": [
+      1.0,
+      6.0
+    ],
+    "B": [
+      20.0,
+      200.0
+    ]
+  },
+  "generator": "7^3 synthetic random control field, smoothstep trilinear interpolation, tanh contrast",
+  "figure_label": "Synthetic data \u2014 schematic visualization"
+}

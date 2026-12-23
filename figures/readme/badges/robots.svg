@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="141" height="22" viewBox="0 0 141 22" role="img" aria-label="2 robot platforms">
+  <title>2 robot platforms</title>
+  <rect width="141" height="22" rx="3" fill="#087c66"/>
+  <path d="M3 0H27V22H3Q0 22 0 19V3Q0 0 3 0Z" fill="#414850"/>
+  <g transform="translate(6 3)" fill="none" stroke="white" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="2" y="4.5" width="12" height="9.5" rx="2"/><path d="M8 1.5v3M5.5 8.2V9m5-0.8V9M6.5 11.5h3M.5 8v2m15-2v2"/>
+  </g>
+  <text x="84" y="15" text-anchor="middle" font-family="Verdana, DejaVu Sans, sans-serif" font-size="11" fill="white">2 robot platforms</text>
+</svg>

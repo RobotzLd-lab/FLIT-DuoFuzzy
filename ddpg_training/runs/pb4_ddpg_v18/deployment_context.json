@@ -1,0 +1,16 @@
+{
+  "context": {
+    "profileB4D": {
+      "objective": "defaultPathLength",
+      "dimensions": 4,
+      "boundarySideLengths": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "goalType": "GoalState",
+      "collisionCheckResolution": 5e-06
+    }
+  }
+}

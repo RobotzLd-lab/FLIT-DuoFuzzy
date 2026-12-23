@@ -1,0 +1,47 @@
+{
+  "experiment": {
+    "executable": "visualization",
+    "planner": "defaultRRTConnect",
+    "context": "profileD2D",
+    "useOnlyThisConfig": false,
+    "seed": 241005,
+    "maxIterations": 240000,
+    "learnedStepsPerFrame": 64,
+    "showLearnedRules": true,
+    "loadDefaultPlannerConfig": false,
+    "precomputePlanningTimeSeconds": 0.81,
+    "demoPlanningWindowSeconds": 0.8,
+    "plotCostAgainstTime": true,
+    "costPlotTimeMax": 0.8,
+    "replayFactor": 0.01
+  },
+  "planner": {
+    "defaultRRTConnect": {
+      "type": "RRTConnect",
+      "isAnytime": false,
+      "report": {
+        "color": "pdt_rrtconnet",
+        "name": "RRT-Connect"
+      },
+      "options": {
+        "useKNearest": false,
+        "maxEdgeLength": {
+          "2d": 0.3,
+          "3d": 0.4,
+          "4d": 0.5,
+          "6d": 0.9,
+          "7d": 1.1,
+          "8d": 1.25,
+          "12d": 2.0,
+          "14d": 2.4,
+          "16d": 3.0,
+          "32d": 7.0
+        },
+        "addIntermediateStates": false
+      }
+    }
+  },
+  "context": {
+    "profileD2D": {}
+  }
+}

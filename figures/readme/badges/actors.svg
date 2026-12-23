@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="122" height="22" viewBox="0 0 122 22" role="img" aria-label="2 fuzzy actors">
+  <title>2 fuzzy actors</title>
+  <rect width="122" height="22" rx="3" fill="#087c66"/>
+  <path d="M3 0H27V22H3Q0 22 0 19V3Q0 0 3 0Z" fill="#414850"/>
+  <g transform="translate(6 3)" fill="none" stroke="white" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 3.5L12 8l-8 4.5M4 3.5v9"/><g fill="#414850"><circle cx="4" cy="3.5" r="2"/><circle cx="4" cy="12.5" r="2"/><circle cx="12" cy="8" r="2"/></g>
+  </g>
+  <text x="74.5" y="15" text-anchor="middle" font-family="Verdana, DejaVu Sans, sans-serif" font-size="11" fill="white">2 fuzzy actors</text>
+</svg>

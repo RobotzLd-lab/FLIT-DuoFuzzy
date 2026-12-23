@@ -1,0 +1,14 @@
+{
+  "context": {
+    "profileD2D": {
+      "objective": "defaultPathLength",
+      "goalType": "GoalState",
+      "dimensions": 2,
+      "boundarySideLengths": [
+        1,
+        1
+      ],
+      "collisionCheckResolution": 5e-06
+    }
+  }
+}

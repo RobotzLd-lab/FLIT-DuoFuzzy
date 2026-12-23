@@ -1,0 +1,53 @@
+{
+  "kind": "flit_explicit_fuzzy_ddpg_v2",
+  "inference_contract": "fuzzy_rules_ddpg_v2",
+  "version": "flit_rules_v6",
+  "episode": 128,
+  "observation_version": "flit_observation_v1",
+  "scene": {
+    "objective": "PathLength",
+    "dimensions": 2,
+    "boundarySideLengths": [
+      1,
+      1
+    ],
+    "goalType": "GoalState",
+    "collisionCheckResolution": 5e-06
+  },
+  "planner": {
+    "initialBatchSize": 1,
+    "numInitialCollisionChecks": 15,
+    "radiusFactor": 1.001,
+    "rgg_eta": 1.001,
+    "enablePruning": true,
+    "initialSuboptimalityFactor": 1.0
+  },
+  "action_bounds": {
+    "B": [
+      20,
+      200
+    ],
+    "K": [
+      1,
+      6
+    ]
+  },
+  "B_round": "floor(value+0.5)",
+  "inputs": [
+    "global_invalid_ratio",
+    "branch_local_invalid_ratio",
+    "raw_informed_measure"
+  ],
+  "inference": "direct_normalized_product_TSK_no_tensor_interpolation",
+  "training_constants": {
+    "B_n_step": 1,
+    "K_n_step": 8,
+    "updates_per_episode": 24,
+    "replay_capacity": 200000,
+    "batch_size": 128,
+    "critic_mc_auxiliary_weight": 0.5,
+    "gradient_norm_clip": 5.0,
+    "exploration_sigma_fraction_start": 0.12,
+    "exploration_sigma_fraction_end": 0.025
+  }
+}

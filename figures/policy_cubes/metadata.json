@@ -1,0 +1,50 @@
+{
+  "model": "models/rules/flit_fe14ef6e.model",
+  "episode": 128,
+  "input_axis_order": [
+    "G",
+    "branch_local_invalid_ratio",
+    "I"
+  ],
+  "grid_shape": [
+    101,
+    101,
+    101
+  ],
+  "domain": [
+    0,
+    1
+  ],
+  "surface_faces": [
+    "L=0",
+    "G=1",
+    "I=1"
+  ],
+  "surface_color": "exact policy output at each surface cell center",
+  "B_color": "continuous output before floor(B+0.5)",
+  "K_color": "continuous multiplier psi_K; not the executed neighbor count",
+  "data_range": {
+    "K": [
+      1.0150494194677462,
+      3.1084984228296784
+    ],
+    "B": [
+      40.60717282389736,
+      193.87637938081502
+    ]
+  },
+  "colorbar_limits": {
+    "K": [
+      1,
+      4
+    ],
+    "B": [
+      40,
+      194
+    ]
+  },
+  "full_grid_factorization_max_error": {
+    "K": 2.6423307986078726e-14,
+    "B": 2.8421709430404007e-13
+  }
+}

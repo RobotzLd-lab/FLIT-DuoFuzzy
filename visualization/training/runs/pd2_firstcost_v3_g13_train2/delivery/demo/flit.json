@@ -1,0 +1,57 @@
+{
+  "experiment": {
+    "executable": "visualization",
+    "planner": "default_FLITSTAR_RULES_V2",
+    "context": "profileD2D",
+    "useOnlyThisConfig": false,
+    "seed": 241005,
+    "maxIterations": 240000,
+    "learnedStepsPerFrame": 64,
+    "showLearnedRules": true,
+    "loadDefaultPlannerConfig": false,
+    "precomputePlanningTimeSeconds": 0.81,
+    "demoPlanningWindowSeconds": 0.8,
+    "plotCostAgainstTime": true,
+    "costPlotTimeMax": 0.8,
+    "replayFactor": 0.01
+  },
+  "planner": {
+    "default_FLITSTAR_RULES_V2": {
+      "type": "LearnedFLITstar",
+      "modelInterface": "fuzzy_rules_ddpg_v2",
+      "allowPlannerParameterOverrides": true,
+      "isAnytime": true,
+      "tensorFile": "models/rules/flit_dec88a3e.model",
+      "options": {
+        "radiusFactor": 1.001,
+        "repairFactor": 1.2,
+        "useKNearest": true,
+        "useAdaptiveBatchSize": true,
+        "trainningModeOn": false,
+        "useOptimizedDeployment": false,
+        "initialBatchSize": 1,
+        "enablePathShortcuts": false,
+        "samplingBias": 0,
+        "useExpandedBatchPolicy": false,
+        "enablePruning": true,
+        "trackApproximateSolutions": false,
+        "repairReverseSearchTreeUponCollisionDetection": false,
+        "collisionDetectionOnReverseSearch": true,
+        "numInitialCollisionChecks": 15,
+        "resetSuboptimalityFactorOnEveryApproximation": false,
+        "learnedKAfterFirstSolution": false,
+        "paperBiasBeforeFirstSolution": false,
+        "full_collision_check_order": "midpoint63_then_remaining_full_grid",
+        "rgg_eta": 1.001,
+        "initialSuboptimalityFactor": 1.0
+      },
+      "report": {
+        "color": "pdt_flit",
+        "name": "FLIT* PD2"
+      }
+    }
+  },
+  "context": {
+    "profileD2D": {}
+  }
+}

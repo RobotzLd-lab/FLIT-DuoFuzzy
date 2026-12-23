@@ -1,0 +1,90 @@
+{
+  "run": "/home/hu/ws_fuzzy/visualization/training/runs/pd2_firstcost_v3_g13_train2",
+  "record_source": {
+    "path": "/home/hu/ws_fuzzy/visualization/training/runs/pd2_firstcost_v3_g13_train2/development/ep000128/242000.json"
+  },
+  "seed": 242000,
+  "episode": 128,
+  "exploration_enabled": false,
+  "exploration_evidence": "source_snapshot/v2/train.py evaluate() passes False to runtime.episode(); ddpg_training/src/runtime.py forwards explore to Agent.action(). mode=train names the interactive execution interface.",
+  "time_definition": "Recorded effective planning seconds, excluding Python/IPC waiting; includes calibrated per-call inference charge.",
+  "first_solution": {
+    "cost": 1.580145833546615,
+    "event": "solution",
+    "seq": 52,
+    "time": 0.06799966843174998
+  },
+  "decision": {
+    "action": 152.0,
+    "event": "decision",
+    "kind": "B",
+    "observation": [
+      0.24324324324324326,
+      0.2517290249433107,
+      1.0
+    ],
+    "seq": 53,
+    "statistics": [
+      140.0,
+      45.0,
+      0.1645805817521604,
+      4.0,
+      143.0
+    ],
+    "time": 0.06809376743174998
+  },
+  "executed_batch": {
+    "accepted": 152,
+    "attempts": 188,
+    "batch_id": 2,
+    "committed": true,
+    "requested": 152,
+    "sampling_attempts": 374,
+    "seq": 54,
+    "time": 0.07117287999574998
+  },
+  "B_branch_decision_number_one_based": 2,
+  "inputs_as_passed_to_B": {
+    "G": 0.24324324324324326,
+    "L_B": 0.2517290249433107,
+    "I": 1.0
+  },
+  "B_continuous_recomputed": 152.4484187599783,
+  "B_executed_recorded": 152,
+  "normalized_rule_weights_recomputed": [
+    0.0001353538673739002,
+    0.016917391055491324,
+    0.09120295353614834,
+    1.9292891044287777e-08,
+    2.4113487757656624e-06,
+    1.299976631350719e-05,
+    5.1496100801625635e-05,
+    0.0064363116621379045,
+    0.034698650137048856,
+    6.22655427522789e-06,
+    0.0007782345317942733,
+    0.0041955220879297634,
+    8.875123817590968e-10,
+    1.1092696736424647e-07,
+    5.980157943528365e-07,
+    2.368925785608959e-06,
+    0.00029608347861888686,
+    0.001596208756700355,
+    0.0007640535465008393,
+    0.09549629341423721,
+    0.5148278468331545,
+    1.0890565678424564e-07,
+    1.3611724731032486e-05,
+    7.338185268160682e-05,
+    0.0002906882471245415,
+    0.03633207419376211,
+    0.19586900034979077
+  ],
+  "group_weights_recomputed": {
+    "low": 0.7243238754269055,
+    "mid": 0.00010324272132383954,
+    "high": 0.27557288185177065
+  },
+  "missing_observation_fields": [],
+  "new_planning_run_required": false
+}

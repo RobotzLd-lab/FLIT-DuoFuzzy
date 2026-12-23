@@ -1,0 +1,43 @@
+{
+  "experiment": {
+    "executable": "visualization",
+    "planner": "defaultEITstar",
+    "context": "profileA2D",
+    "useOnlyThisConfig": false,
+    "seed": 221039,
+    "maxIterations": 240000,
+    "learnedStepsPerFrame": 64,
+    "showLearnedRules": true,
+    "loadDefaultPlannerConfig": false,
+    "precomputePlanningTimeSeconds": 0.26,
+    "demoPlanningWindowSeconds": 0.25,
+    "plotCostAgainstTime": true,
+    "costPlotTimeMax": 0.25,
+    "replayFactor": 0.01
+  },
+  "planner": {
+    "defaultEITstar": {
+      "type": "EITstar",
+      "isAnytime": true,
+      "report": {
+        "color": "pdt_eit",
+        "name": "EIT*"
+      },
+      "options": {
+        "batchSize": 100,
+        "radiusFactor": 1.001,
+        "repairFactor": 1.2,
+        "useKNearest": true,
+        "enablePruning": true,
+        "trackApproximateSolutions": false,
+        "repairReverseSearchTreeUponCollisionDetection": false,
+        "collisionDetectionOnReverseSearch": true,
+        "numInitialCollisionChecks": 1,
+        "resetSuboptimalityFactorOnEveryApproximation": false
+      }
+    }
+  },
+  "context": {
+    "profileA2D": {}
+  }
+}

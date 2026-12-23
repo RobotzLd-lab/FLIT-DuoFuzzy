@@ -1,0 +1,20 @@
+{
+  "context": {
+    "profileB8D": {
+      "objective": "defaultPathLength",
+      "dimensions": 8,
+      "boundarySideLengths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "goalType": "GoalState",
+      "collisionCheckResolution": 5e-06
+    }
+  }
+}

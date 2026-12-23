@@ -1,0 +1,60 @@
+{
+  "kind": "flit_fuzzy_ddpg_table_v2",
+  "role": "trained_checkpoint",
+  "version": "flit_fuzzy_ddpg_v1",
+  "reward_version": "benchmark_trajectory_v4_first_solution",
+  "observation_version": "flit_observation_v1",
+  "scene": {
+    "objective": "PathLength",
+    "dimensions": 4,
+    "boundarySideLengths": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "goalType": "GoalState",
+    "collisionCheckResolution": 5e-06
+  },
+  "planner": {
+    "initialBatchSize": 50,
+    "rgg_eta": 1.001,
+    "radiusFactor": 1.001,
+    "repairFactor": 1.2,
+    "useKNearest": true,
+    "enablePruning": true,
+    "numInitialCollisionChecks": 63,
+    "trackApproximateSolutions": false,
+    "repairReverseSearchTreeUponCollisionDetection": false,
+    "collisionDetectionOnReverseSearch": true,
+    "resetSuboptimalityFactorOnEveryApproximation": false,
+    "enablePathShortcuts": false,
+    "samplingBias": 0,
+    "useMultiquery": false,
+    "search_initial_batch_before_adaptive_resampling": true,
+    "full_collision_check_order": "midpoint63_then_remaining_full_grid"
+  },
+  "axis_limits": [
+    0,
+    1
+  ],
+  "bins": 201,
+  "interpolation": "trilinear",
+  "B_round": "floor(value+0.5)",
+  "K_table_stores": "psiK",
+  "table": "models/tables/flit_c97e3923.bin",
+  "episode": 256,
+  "export_cpu_threads": 2,
+  "export_linearized_conv": true,
+  "inference_contract": "fuzzy_ddpg_v2",
+  "action_bounds": {
+    "B": [
+      20,
+      200
+    ],
+    "K": [
+      1,
+      15
+    ]
+  }
+}

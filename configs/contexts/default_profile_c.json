@@ -1,0 +1,117 @@
+{
+  "context": {
+    "profileC2D": {
+      "objective": "defaultPathLength",
+      "goalType": "GoalState",
+      "dimensions": 2,
+      "boundarySideLengths": [
+        1,
+        1
+      ],
+      "collisionCheckResolution": 5e-06
+    },
+    "profileC3D": {
+      "objective": "defaultPathLength",
+      "goalType": "GoalState",
+      "dimensions": 3,
+      "boundarySideLengths": [
+        1,
+        1,
+        1
+      ],
+      "collisionCheckResolution": 5e-06
+    },
+    "profileC4D": {
+      "objective": "defaultPathLength",
+      "goalType": "GoalState",
+      "dimensions": 4,
+      "boundarySideLengths": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "collisionCheckResolution": 5e-06
+    },
+    "profileC8D": {
+      "objective": "defaultPathLength",
+      "goalType": "GoalState",
+      "dimensions": 8,
+      "boundarySideLengths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "collisionCheckResolution": 5e-06
+    },
+    "profileC16D": {
+      "objective": "defaultPathLength",
+      "goalType": "GoalState",
+      "dimensions": 16,
+      "boundarySideLengths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "collisionCheckResolution": 5e-06
+    },
+    "profileC32D": {
+      "objective": "defaultPathLength",
+      "goalType": "GoalState",
+      "dimensions": 32,
+      "boundarySideLengths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "collisionCheckResolution": 5e-06
+    }
+  }
+}

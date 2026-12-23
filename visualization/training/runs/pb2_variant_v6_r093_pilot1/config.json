@@ -1,0 +1,378 @@
+{
+  "scene": {
+    "objective": "PathLength",
+    "dimensions": 2,
+    "boundarySideLengths": [
+      1,
+      1
+    ],
+    "goalType": "GoalState",
+    "collisionCheckResolution": 5e-06
+  },
+  "planner": {
+    "initialBatchSize": 1,
+    "numInitialCollisionChecks": 15,
+    "radiusFactor": 1.001,
+    "rgg_eta": 1.001,
+    "enablePruning": true,
+    "initialSuboptimalityFactor": 1.0
+  },
+  "network": {
+    "tsk_K": [
+      1,
+      3.5,
+      6
+    ]
+  },
+  "version": "pb2_variant_v6_r093",
+  "seed": 2026111809,
+  "actor": {
+    "type": "calibrated_zero_order_TSK",
+    "rule_count": 27,
+    "inputs": [
+      "global_invalid_ratio",
+      "branch_local_invalid_ratio",
+      "raw_informed_measure"
+    ],
+    "calibration": {
+      "B": {
+        "anchors": [
+          [
+            0.001,
+            0.23923444976076555,
+            0.3719512195121946
+          ],
+          [
+            0.001,
+            0.23309115289327828,
+            0.2782886478178015
+          ],
+          [
+            0.2047994412906615,
+            0.2297994412906615,
+            0.999
+          ]
+        ],
+        "center_limits": [
+          [
+            [
+              0.0,
+              0.12001722488038277
+            ],
+            [
+              0.12021722488038278,
+              0.3054928346364801
+            ],
+            [
+              0.30569283463648006,
+              0.4582171198506235
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.11694557644663914
+            ],
+            [
+              0.11714557644663914,
+              0.2555899003555399
+            ],
+            [
+              0.2557899003555399,
+              0.3076670195187416
+            ]
+          ],
+          [
+            [
+              0.1885494412906615,
+              0.2171994412906615
+            ],
+            [
+              0.21739944129066147,
+              0.6142997206453308
+            ],
+            [
+              0.6144997206453308,
+              1.0
+            ]
+          ]
+        ],
+        "initial_widths": [
+          [
+            0.13102894736842105,
+            0.072994223363286,
+            0.072994223363286
+          ],
+          [
+            0.12765013409130307,
+            0.02485862220848777,
+            0.02485862220848777
+          ],
+          [
+            0.013749999999999998,
+            0.013749999999999998,
+            0.3
+          ]
+        ],
+        "width_limits": [
+          0.005,
+          0.45
+        ],
+        "observations": 35
+      },
+      "K": {
+        "anchors": [
+          [
+            0.22019867549668873,
+            0.24519867549668872,
+            0.27071823204419887
+          ],
+          [
+            0.001,
+            0.2361111111111111,
+            0.48217698379725776
+          ],
+          [
+            0.2049339745136627,
+            0.22993397451366268,
+            0.278343304244599
+          ]
+        ],
+        "center_limits": [
+          [
+            [
+              0.20394867549668874,
+              0.23259867549668872
+            ],
+            [
+              0.2327986754966887,
+              0.2578584537704438
+            ],
+            [
+              0.2580584537704438,
+              0.28730594380008045
+            ]
+          ],
+          [
+            [
+              0.0,
+              0.11845555555555555
+            ],
+            [
+              0.11865555555555556,
+              0.35904404745418445
+            ],
+            [
+              0.3592440474541844,
+              0.6421198010432531
+            ]
+          ],
+          [
+            [
+              0.1886839745136627,
+              0.2173339745136627
+            ],
+            [
+              0.2175339745136627,
+              0.25403863937913085
+            ],
+            [
+              0.2542386393791308,
+              0.30980936856970764
+            ]
+          ]
+        ],
+        "initial_widths": [
+          [
+            0.013749999999999998,
+            0.013749999999999998,
+            0.014035756101130581
+          ],
+          [
+            0.12931111111111113,
+            0.12931111111111113,
+            0.13533622997738068
+          ],
+          [
+            0.013749999999999998,
+            0.013749999999999998,
+            0.02662513135201499
+          ]
+        ],
+        "width_limits": [
+          0.005,
+          0.45
+        ],
+        "observations": 3255
+      }
+    },
+    "observation_definition": "unchanged_flit_observation_v1",
+    "calibration_source": "Actual new-map observations; calibration seeds170010..170012, separate from training/development/demo"
+  },
+  "reward": {
+    "budget_seconds": 0.8,
+    "success_impulse": 0.0,
+    "quality_gain_weight": 0.4,
+    "running_cost_weight": 0.1,
+    "solved_time_weight": 0.0,
+    "quality_time_weight": 0.25,
+    "terminal_quality_weight": 0.1,
+    "failure_terminal": -2.0,
+    "absolute_remaining_return_bound": 12.0,
+    "version": "first_solution_v4",
+    "reference_cost": 0.7713533919951383,
+    "reference_source": "Map-specific visibility graph; positive clearance route checked using native OMPL",
+    "quality_sharpness": 20.0,
+    "target_impulse": 0.5,
+    "quality_targets": [
+      0.05,
+      0.02
+    ],
+    "first_solution_quality_weight": 5.0
+  },
+  "learning": {
+    "discount_per_budget": 0.5,
+    "discount_budget_seconds": 0.08,
+    "critic_context": [
+      "remaining_fraction",
+      "log_q_fraction"
+    ],
+    "critic_q_normalization_max": 100000,
+    "critic_lr": 0.001,
+    "actor_lr": 0.0006,
+    "membership_lr": 0.0001,
+    "batch_size": 128,
+    "warmup_episodes": 64,
+    "critic_warmup_updates": 64,
+    "tau": 0.005,
+    "replay": "balanced_pre_post_solution_cross_local_zero_nonzero",
+    "initial_action_prior": {
+      "B": 130.0,
+      "K": 1.2
+    },
+    "prior_source": "Fresh actors/critics/replay with broad map-specific calibrated memberships; no policy weights loaded",
+    "initial_consequent_logit_spread": 4.0,
+    "actor_lr_by_branch": {
+      "B": 0.0002,
+      "K": 0.0004
+    },
+    "membership_lr_by_branch": {
+      "B": 5e-05,
+      "K": 5e-05
+    },
+    "initialization_reason": "Independent random fuzzy actors/critics/replay; broad consequents, small initial batch and early first-quality objective; no action variation reward"
+  },
+  "experiment": {
+    "episodes": 768,
+    "pilot_episodes": 128,
+    "checkpoint_every": 64,
+    "development_seeds": [
+      171000,
+      171001,
+      171002,
+      171003,
+      171004,
+      171005,
+      171006,
+      171007
+    ],
+    "independent_seeds": [
+      172000,
+      172001,
+      172002,
+      172003,
+      172004,
+      172005,
+      172006,
+      172007,
+      172008,
+      172009,
+      172010,
+      172011,
+      172012,
+      172013,
+      172014,
+      172015,
+      172016,
+      172017,
+      172018,
+      172019,
+      172020,
+      172021,
+      172022,
+      172023
+    ],
+    "training_seed_start": 970000,
+    "preferred_demo_seed": 160070,
+    "selection": "pilot outcome ranking only; delivery requires joint actual GUI trajectory gate at 0.15 seconds",
+    "quality_floor_fraction": 0.97,
+    "min_development_successes": 8,
+    "demo_targets": {
+      "median_B_calls": 6,
+      "median_B_p90_p10": 40.0,
+      "median_same_q_psi_p90_p10": 0.8
+    },
+    "no_variation_reward": true,
+    "external_algorithm_comparisons": true,
+    "demo_seed_candidates": [
+      160070,
+      160071,
+      160072,
+      160073,
+      160074,
+      160075,
+      160076,
+      160077,
+      160078,
+      160079,
+      160080,
+      160081,
+      160082,
+      160083,
+      160084,
+      160085,
+      160086,
+      160087,
+      160088,
+      160089,
+      160090,
+      160091,
+      160092,
+      160093,
+      160094,
+      160095,
+      160096,
+      160097,
+      160098,
+      160099,
+      160100,
+      160101
+    ],
+    "fixed_demo_min_B_span": 30,
+    "visual_review_frames": 2400
+  },
+  "timing": {
+    "training": "active_native_time_excludes_python_and_IPC",
+    "inference": "direct_Cpp_normalized_product_TSK",
+    "display": "continuous_iteration_playback_no_value_holds"
+  },
+  "profile": "performance-v3",
+  "demo_acceptance": {
+    "window_seconds": 0.2,
+    "near_cost_max": 0.8099210615948953,
+    "near_deadline": 0.13999999999999999,
+    "flit_near_first_or_large_switch": true,
+    "flit_switch_min_drop": 0.15,
+    "flit_switch_min_spatial_separation": 0.1,
+    "B_distinct_min": 3,
+    "B_span_min": 30,
+    "B_clear_jumps_min": 2,
+    "B_clear_jump_size": 10,
+    "psi_span_min": 0.3,
+    "K_distinct_min": 3,
+    "baseline_optimization_required": false,
+    "baseline_final_cost_min_ratio_to_flit": 1.2,
+    "baseline_spatial_separation_min": 0.1,
+    "source": "Latest user: FLIT gets the near route early, baselines may stay on long detours; window can be ~0.2 seconds"
+  }
+}

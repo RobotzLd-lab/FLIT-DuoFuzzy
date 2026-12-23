@@ -1,0 +1,43 @@
+{
+  "experiment": {
+    "executable": "visualization",
+    "planner": "defaultFITstar",
+    "context": "profileD2D",
+    "useOnlyThisConfig": false,
+    "seed": 241005,
+    "maxIterations": 240000,
+    "learnedStepsPerFrame": 64,
+    "showLearnedRules": true,
+    "loadDefaultPlannerConfig": false,
+    "precomputePlanningTimeSeconds": 0.81,
+    "demoPlanningWindowSeconds": 0.8,
+    "plotCostAgainstTime": true,
+    "costPlotTimeMax": 0.8,
+    "replayFactor": 0.01
+  },
+  "planner": {
+    "defaultFITstar": {
+      "type": "FITstar",
+      "isAnytime": true,
+      "report": {
+        "color": "pdt_fit",
+        "name": "FIT*"
+      },
+      "options": {
+        "radiusFactor": 1.001,
+        "repairFactor": 1.2,
+        "useKNearest": true,
+        "useAdaptiveBatchSize": true,
+        "enablePruning": true,
+        "trackApproximateSolutions": false,
+        "repairReverseSearchTreeUponCollisionDetection": false,
+        "collisionDetectionOnReverseSearch": true,
+        "numInitialCollisionChecks": 1,
+        "resetSuboptimalityFactorOnEveryApproximation": false
+      }
+    }
+  },
+  "context": {
+    "profileD2D": {}
+  }
+}

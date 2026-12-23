@@ -1,0 +1,398 @@
+{
+  "version": "pa8_fuzzy_ddpg_v3_9",
+  "status": "controlled_validation_pending",
+  "standalone_handoff": "DDPG_Train.md",
+  "algorithm": "DDPG",
+  "independent_controllers": [
+    "B",
+    "K"
+  ],
+  "fresh_initialization": false,
+  "inherit_weights_or_replay": true,
+  "scene": {
+    "objective": "PathLength",
+    "goalType": "GoalState",
+    "dimensions": 8,
+    "boundarySideLengths": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "collisionCheckResolution": 5e-06,
+    "maxTime": 0.6
+  },
+  "planner": {
+    "initialBatchSize": 100,
+    "rgg_eta": 1.001,
+    "radiusFactor": 1.001,
+    "repairFactor": 1.2,
+    "useKNearest": true,
+    "enablePruning": true,
+    "numInitialCollisionChecks": 15,
+    "trackApproximateSolutions": false,
+    "repairReverseSearchTreeUponCollisionDetection": false,
+    "collisionDetectionOnReverseSearch": true,
+    "resetSuboptimalityFactorOnEveryApproximation": false,
+    "enablePathShortcuts": false,
+    "samplingBias": 0,
+    "useMultiquery": false,
+    "search_initial_batch_before_adaptive_resampling": true,
+    "full_collision_check_order": "midpoint63_then_remaining_full_grid"
+  },
+  "features": {
+    "version": "pa8_observation_v1",
+    "order": [
+      "global_invalid_ratio",
+      "branch_local_invalid_ratio",
+      "raw_informed_measure"
+    ],
+    "exclude_inserted_endpoints": true,
+    "q": "retained_valid_random_samples_in_informed_set",
+    "q_log_floor": 2,
+    "gaussian_centers": [
+      0,
+      0.5,
+      1
+    ],
+    "gaussian_sigma": 0.25,
+    "no_path_B_center": "start",
+    "empty_local_fallback": "global_invalid_ratio"
+  },
+  "network": {
+    "conv_kernel_sizes": [
+      3,
+      5,
+      7
+    ],
+    "conv_channels_each": 16,
+    "conv_padding": "same",
+    "branch_fusion": "elementwise_mean_after_relu",
+    "hidden_sizes": [
+      64,
+      128,
+      128,
+      64,
+      32
+    ],
+    "hidden_activation": "ReLU",
+    "actor_weights": "softmax",
+    "tsk_B": [
+      20,
+      110,
+      200
+    ],
+    "tsk_K": [
+      1,
+      8,
+      15
+    ],
+    "critic_action_fusion": "concat_normalized_action_and_training_context_after_state_encoder",
+    "output_initialization_uniform_halfwidth": 0.003,
+    "critic_hidden_activation": "LeakyReLU",
+    "critic_negative_slope": 0.01
+  },
+  "reward": {
+    "version": "benchmark_trajectory_v4_first_solution",
+    "budget_seconds": 0.6,
+    "success_impulse": 1.0,
+    "solved_time_weight": 8.0,
+    "quality_time_weight": 1.0,
+    "terminal_quality_weight": 1.0,
+    "failure_terminal": -1.0,
+    "quality": "distance_lower_bound / incumbent_valid_path_cost; zero_if_unsolved",
+    "branches": "independent_parameters_shared_task_reward_stream",
+    "within_interval_discount": true,
+    "credit": "only_actual_open_action_intervals; no_retroactive_rewards_before_first_action",
+    "integration": "piecewise_constant_incumbent_quality_exact_exponential_integral",
+    "absolute_remaining_return_bound": 11.0,
+    "legacy_event_reward_enabled": false
+  },
+  "learning": {
+    "optimizer": "Adam",
+    "actor_lr": 5e-05,
+    "critic_lr": 0.0003,
+    "adam_betas": [
+      0.9,
+      0.999
+    ],
+    "adam_epsilon": 1e-08,
+    "critic_weight_decay": 0,
+    "actor_weight_decay": 0,
+    "tau": 0.005,
+    "batch_size": 64,
+    "replay_capacity_each": 1000000,
+    "warmup_episodes": 128,
+    "minimum_replay_each": 512,
+    "per_alpha": 0.6,
+    "per_beta_start": 0.4,
+    "per_beta_end": 1,
+    "per_priority_epsilon": 1e-06,
+    "gradient_clip_global_norm": 5,
+    "gradient_timing": "after_each_episode_B_then_K",
+    "B_updates_per_new_transition": 1,
+    "B_max_updates_per_episode": 8,
+    "K_new_transitions_per_update": 32,
+    "K_max_updates_per_episode": 32,
+    "actor_critic_update_ratio": "critic_warmup_then_1:1",
+    "discount_basis": "active_elapsed_seconds",
+    "discount_per_budget": 0.99,
+    "discount_budget_seconds": 0.6,
+    "critic_loss": "sum(w * squared_td) / sum(w)",
+    "actor_loss": "-sum(w * Q) / sum(w)",
+    "importance_weight_normalization": "self_normalized_per_minibatch_float64",
+    "self_normalized_is_finite_batch_bias_acknowledged": true,
+    "per_beta_decay_episode_end": 4096,
+    "K_n_step": 32,
+    "B_n_step": 1,
+    "actor_warmup_updates_each": {
+      "B": 128,
+      "K": 512
+    },
+    "minimum_replay_by_controller": {
+      "B": 128,
+      "K": 1024
+    },
+    "critic_context": [
+      "remaining_fraction",
+      "log_q_fraction"
+    ],
+    "critic_q_normalization_max": 100000,
+    "critic_monte_carlo_weight": 1.0,
+    "actor_anchor_weight_each": {
+      "B": 0.1,
+      "K": 1.0
+    }
+  },
+  "exploration": {
+    "warmup": "uniform_physical_action",
+    "after_warmup": "OU_in_normalized_action_coordinates",
+    "theta": 0.15,
+    "sigma_start": 0.1,
+    "sigma_end": 0.03,
+    "decay_episode_start": 257,
+    "decay_episode_end": 512,
+    "reset_each_episode": true,
+    "evaluation_noise": false,
+    "sigma_start_each": {
+      "B": 0.25,
+      "K": 0.08
+    },
+    "sigma_end_each": {
+      "B": 0.05,
+      "K": 0.03
+    }
+  },
+  "experiment": {
+    "training_episodes_max": 512,
+    "automatic_extension": false,
+    "total_wall_clock_cap_minutes": null,
+    "checkpoint_and_eval_every": 64,
+    "development_seeds": 128,
+    "independent_test_seeds": 256,
+    "isolated_smoke_episodes_max": 8,
+    "select_by": [
+      "full_curve_pareto_front_success_cdf_and_unconditional_median_cost",
+      "success_rate_descending",
+      "both_baselines_quantile_target_met_first",
+      "minimum_of_two_mean_time_reductions_descending_complete_before_incomplete",
+      "mean_discounted_trajectory_score_descending",
+      "median_initial_cost_ascending",
+      "median_final_cost_ascending",
+      "episode_ascending"
+    ],
+    "failed_run_cost": "positive_infinity",
+    "baselines": [
+      "untrained_ep0_actor",
+      "fixed_B110_psiK9",
+      "native_FITstar",
+      "native_EITstar"
+    ],
+    "development_runtime": "real_PDT_bin_benchmark_global_seed_raw_CSV",
+    "final_acceptance": "development_numeric_and_cost_guards_then_locked_independent_test; final_display_benchmark_by_user"
+  },
+  "deployment": {
+    "axis_limits": [
+      0,
+      1
+    ],
+    "bins_each_axis": 201,
+    "dtype": "float32",
+    "interpolation": "trilinear",
+    "B_round": "floor(value+0.5)",
+    "K_table_stores": "psiK_not_neighbor_count",
+    "independent_uniform_validation_inputs": 20000,
+    "max_continuous_B_error": 1,
+    "max_psiK_error": 0.05,
+    "change_daily_default_automatically": false,
+    "export_cpu_threads": 4,
+    "inference_contract": "fuzzy_ddpg_v2"
+  },
+  "current_scope": "autonomous_goal_training_and_fair_native_benchmark_evaluation",
+  "previous_source_snapshot": "ddpg_training/review/v3_2_source_snapshot.json",
+  "decision_schedule": {
+    "B": "immediately_before_each_actual_adaptive_addStates_call",
+    "initial_batch_is_learned_action": false,
+    "B_partial_batch_counts_as_action": true,
+    "K": "actual_uncached_neighbor_query",
+    "solution_updates_create_actions": false
+  },
+  "timing": {
+    "training": "measured_native_planner_factory_and_setup_plus_planning_and_observation_plus_calibrated_native_lookup_cost",
+    "exclude_from_training_clock": [
+      "python_policy_processing",
+      "communication_and_serialization",
+      "logging",
+      "gradient_updates"
+    ],
+    "calibration": {
+      "B_lookup_seconds": null,
+      "K_lookup_seconds": null,
+      "inputs": 20000,
+      "warmup_passes": 1,
+      "timed_passes": 3,
+      "aggregate": "median_of_three_per_call_batch_means",
+      "freeze_before_collection": true,
+      "required_for_training": true
+    },
+    "performance_evaluation": "native_actual_planner_factory_plus_setup_plus_solve_including_observation_and_lookup",
+    "late_solution_counts_as_success": false,
+    "model_file_loading_inside_budget": false
+  },
+  "monitoring": {
+    "uniform_replay_every_branch_updates": 32,
+    "uniform_replay_max_samples": 2048,
+    "q_or_target_abs_p99_stop_above": 40,
+    "consecutive_checks_to_stop": 3,
+    "additional_metrics": [
+      "raw_and_normalized_IS_weight_quantiles",
+      "IS_effective_sample_size",
+      "data_gradient_norm",
+      "weight_decay_term_norm",
+      "parameter_and_action_change",
+      "B_actions_before_first_solution",
+      "reward_delay_decisions_and_seconds",
+      "actual_and_modeled_inference_cost"
+    ],
+    "require_successful_action_intervals_before_branch_learning": true,
+    "normalized_action_gradient_flat_below": 1e-10,
+    "counterfactual_Q_span_flat_below": 1e-08,
+    "consecutive_flat_action_checks_to_stop": 3
+  },
+  "benchmark_target": {
+    "version": "gray_curve_quantiles_v1",
+    "comparators": [
+      "native_FITstar",
+      "native_EITstar"
+    ],
+    "success_percentiles": [
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90
+    ],
+    "quantile_definition": "empirical_CDF_first_hitting_time_order_statistic_ceil_pN",
+    "time_reduction_formula": "1 - T_FLIT(p)/T_baseline(p)",
+    "minimum_mean_time_reduction_each": 0.4,
+    "minimum_faster_positions_each": 6,
+    "unreached_quantile": "null_with_reason_no_imputation_no_partial_mean",
+    "ratio_roundoff_tolerance": 1e-12,
+    "terminal_success": "near_one_and_no_clear_regression; full_curve_and_uncertainty_review",
+    "path_cost": "clear_initial_and_early_middle_advantage_no_clear_terminal_regression",
+    "require_cost_reduction_20_percent": false,
+    "require_all_times_or_all_scenarios_dominance": false,
+    "require_full_curves": true,
+    "measured_performance_status": "not_evaluated",
+    "origin": "user_defined_practical_metric_not_paper_claim_or_performance_guarantee",
+    "report_acceptance": {
+      "version": "one_random_report_sufficient_v1",
+      "required_passing_complete_reports": 1,
+      "default_max_random_reports": 5,
+      "budget_origin": "implementation_choice_for_user_requested_few_random_reports_adjustable_by_user",
+      "runs_per_planner_per_report": 100,
+      "stop_after_first_user_accepted_pass": true,
+      "locked_model_and_configuration": true,
+      "prescreen_seeds": false,
+      "retain_all_attempted_reports": true,
+      "report_actual_attempts_and_passes": true,
+      "require_every_random_report_to_pass": false,
+      "independent_test_failure_vetoes_demonstration_success": false,
+      "independent_test_still_required_and_reported": true,
+      "training_objective_and_selection_unchanged": true
+    }
+  },
+  "benchmark_measurement": {
+    "version": "pdt_budgeted_records_v1",
+    "time_origin": "native_planner_factory_plus_query_setup_plus_solve_elapsed",
+    "nominal_log_frequency_hz": 10000,
+    "comparison_time_source": "same_native_logger_for_all_planners_first_finite_observation_within_budget",
+    "timestamp_after_cost_read": true,
+    "beyond_budget_records": "retain_raw_separately_do_not_use_in_budget_report_or_metrics",
+    "horizon_cost": "last_observed_incumbent_at_or_before_H_hold_to_H_never_backfill_late_result",
+    "selection_curve": "right_continuous_best_observed_cost_no_future_interpolation",
+    "cost_median": "PDT_upper_order_statistic_zero_based_index_ceil_half_N_minus_one",
+    "report_plot": "existing_PDT_linear_interpolation_disclosed_not_exact_solution_event_curve",
+    "speed_quantiles": "inverse_empirical_CDF_ceil_pN_distinct_from_PDT_table_percentile",
+    "training_reward_events": "ordered_exact_FLIT_callbacks_not_native_polling_records",
+    "development_score_events": "same_budgeted_native_observations_as_report",
+    "all_runs_including_failures": true,
+    "baseline_algorithm_changes": false
+  },
+  "training_revision": {
+    "version": "training_only_critic_context_empirical_returns_and_actor_anchor_v1",
+    "changes": [
+      "incoming_cache_unique_registration_and_matching_remove",
+      "inherited_ep256_actors",
+      "new_critics_and_replay_for_changed_reward_and_timing",
+      "K_32_step_return_targets",
+      "solved_time_weight_8",
+      "critic_warmup_before_actor_updates",
+      "soften_saturated_inherited_logits_by_temperature_2",
+      "separate_minimum_replay_B128_K1024",
+      "K_bounds_1_to_15_with_physical_parent_projection_and_versioned_v2_loader",
+      "Critic_only_remaining_time_and_log_q_context_Actor_stays_three_inputs",
+      "convex_50_50_TD_and_real_MC_Critic_targets",
+      "normalized_Actor_reference_penalty_B0.1_K1",
+      "longer_Critic_warmup_B128_K512_updates"
+    ],
+    "not_a_performance_claim": true
+  },
+  "execution_revision": {
+    "version": "full_grid_midpoint_order_v1",
+    "origin": "autonomous goal diagnosis, 2026-11-14",
+    "evidence": "ddpg_training/review/goal_20261114/collision_order_comparison/summary.json",
+    "change": "probe up to 63 coarse-to-fine midpoints on the actual full grid, then every remaining full-grid point; no sparse-prefix reuse",
+    "unchanged": [
+      "grid_resolution",
+      "path_validity_requirement",
+      "actor_reward_observations_BK_formula",
+      "FIT_and_EIT_algorithms"
+    ],
+    "diagnostic": "32 matched seeds per variant, identical actor, first path costs identical; all four extra path-validation runs passed",
+    "not_a_claim_of_20_percent_over_FIT_EIT": true,
+    "fresh_run_required_for_changed_timing": true,
+    "queue_revision": "unique_incoming_cache_sparse_stack_and_lazy_minimum_effort_v2"
+  },
+  "continuation": {
+    "parent_checkpoint": "ddpg_training/runs/pa8_ddpg_v3_5/checkpoints/ep000256.pt",
+    "parent_episode": 256,
+    "increment_episodes": 256,
+    "policy": "retain_Actor_features; temperature_2_for_saturation; physical_K_projection_into_v2; reset_incompatible_Critics_optimizers_Replay; real_data_only",
+    "development_root": 361806147,
+    "test_root": 2714839501,
+    "no_display_report_generation": true,
+    "diagnostic_basis": "v3.8 ep320: FIT/EIT 15.69%/25.71%; first-action true return9.1 vs replay Q/target P99 3.79; identical obs/action at different times had .84 return spread; larger initial batches200/400 with15 prechecks were worse in complete32-run diagnostics; initial100/check15 retained",
+    "initialization": "actors_only",
+    "actor_during_replay_refill": true,
+    "review_each_checkpoint": true,
+    "actor_logit_temperature": 2.0
+  }
+}

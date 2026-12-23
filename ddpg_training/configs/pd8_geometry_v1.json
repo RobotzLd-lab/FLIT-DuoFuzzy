@@ -1,0 +1,20 @@
+{
+  "scene": {
+    "objective": "PathLength",
+    "goalType": "GoalState",
+    "dimensions": 8,
+    "boundarySideLengths": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "collisionCheckResolution": 5e-06
+  },
+  "frozen_before_training": true,
+  "source": "/home/hu/ws_fuzzy/ddpg_training/review/pd8_20261115/geometry_decision.json"
+}

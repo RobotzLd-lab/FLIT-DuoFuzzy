@@ -1,0 +1,33 @@
+{
+    "experiment": {
+        "executable": "benchmark",
+        "context": "profileB8D",
+        "planners": [
+            "defaultRRTConnect",
+            "defaultInformedRRTstar",
+            "defaultPRMstar",
+            "defaultBITstar",
+            "defaultAITstar",
+            "defaultEITstar",
+            "defaultFITstar",
+            "default_FLITSTAR"
+        ],
+        "numRuns": 100,
+        "baseDirectory": "/home/hu/ws_fuzzy/ompl/pdt/build-fuzzy/benchmarks",
+        "logFrequency": 10000,
+        "skipReport": false,
+        "validatePaths": true,
+        "loadDefaultContextConfig": true,
+        "loadDefaultPlannerConfig": true,
+        "loadDefaultObjectiveConfig": true,
+        "loadDefaultReportConfig": true,
+        "seed": 11018213568180194
+       
+      
+
+
+    },
+    "log": {
+        "level": "info"
+    }
+}

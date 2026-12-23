@@ -1,0 +1,35 @@
+{
+  "planner": {
+    "default_FLITSTAR": {
+      "type": "LearnedFLITstar",
+      "modelInterface": "fuzzy_ddpg_v2",
+      "isAnytime": true,
+      "report": {
+        "color": "pdt_flit",
+        "name": "FLIT*"
+      },
+      "options": {
+        "radiusFactor": 1.001,
+        "repairFactor": 1.2,
+        "useKNearest": true,
+        "useAdaptiveBatchSize": true,
+        "trainningModeOn": false,
+        "useOptimizedDeployment": false,
+        "initialBatchSize": 100,
+        "enablePathShortcuts": false,
+        "samplingBias": 0,
+        "useExpandedBatchPolicy": false,
+        "enablePruning": true,
+        "trackApproximateSolutions": false,
+        "repairReverseSearchTreeUponCollisionDetection": false,
+        "collisionDetectionOnReverseSearch": true,
+        "numInitialCollisionChecks": 63,
+        "resetSuboptimalityFactorOnEveryApproximation": false,
+        "learnedKAfterFirstSolution": false,
+        "paperBiasBeforeFirstSolution": false,
+        "full_collision_check_order": "midpoint63_then_remaining_full_grid"
+      },
+      "tensorFile": "models/tables/flit_a798f2fd.bin"
+    }
+  }
+}

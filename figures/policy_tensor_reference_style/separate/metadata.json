@@ -1,0 +1,8 @@
+{
+  "data_type": "synthetic_illustration",
+  "trained_model_used": false,
+  "source_script": "../plot_reference_style.py",
+  "source_metadata": "../metadata.json",
+  "in_figure_data_label": false,
+  "changes": "Separate panels; remove captions and footers; retain original fields and styling."
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="179" height="22" viewBox="0 0 179 22" role="img" aria-label="Interactive experiments">
+  <title>Interactive experiments</title>
+  <rect width="179" height="22" rx="3" fill="#0969b4"/>
+  <path d="M3 0H27V22H3Q0 22 0 19V3Q0 0 3 0Z" fill="#414850"/>
+  <g transform="translate(6 3)" fill="none" stroke="white" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 1.5h6M6 1.5v5l-4 6a1.3 1.3 0 0 0 1.1 2h9.8a1.3 1.3 0 0 0 1.1-2l-4-6v-5M4.2 9.5h7.6"/>
+  </g>
+  <text x="103" y="15" text-anchor="middle" font-family="Verdana, DejaVu Sans, sans-serif" font-size="11" fill="white">Interactive experiments</text>
+</svg>

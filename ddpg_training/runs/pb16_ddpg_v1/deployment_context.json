@@ -1,0 +1,28 @@
+{
+  "context": {
+    "profileB16D": {
+      "objective": "defaultPathLength",
+      "dimensions": 16,
+      "boundarySideLengths": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "goalType": "GoalState",
+      "collisionCheckResolution": 5e-06
+    }
+  }
+}

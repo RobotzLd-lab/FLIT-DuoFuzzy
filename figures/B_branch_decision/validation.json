@@ -1,0 +1,126 @@
+{
+  "gui_source": {
+    "path": "/home/hu/ws_fuzzy/visualization/training/runs/pd2_firstcost_v3_g13_train2/validation_ep000128/g13/default_FLITSTAR_RULES_V2_s241005_repeat0_w800ms/trace.json"
+  },
+  "gui_model_source": {
+    "path": "models/rules/flit_dec88a3e.model"
+  },
+  "checked_gui_B_decisions": 7,
+  "maximum_weight_error_against_saved_cpp": 0.0,
+  "all_gui_integer_actions_match": true,
+  "gui_decisions": [
+    {
+      "frame_index_zero_based": 2,
+      "iteration": 2,
+      "frame_end_time": 0.0016601110000000001,
+      "B_calls": 1,
+      "observation": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "B_continuous": 140.01316566375215,
+      "B_recorded": 140.0
+    },
+    {
+      "frame_index_zero_based": 59,
+      "iteration": 59,
+      "frame_end_time": 0.021396965000000004,
+      "B_calls": 2,
+      "observation": [
+        0.19653179190751446,
+        0.19333444333444333,
+        1.0
+      ],
+      "B_continuous": 139.83735813706596,
+      "B_recorded": 140.0
+    },
+    {
+      "frame_index_zero_based": 193,
+      "iteration": 193,
+      "frame_end_time": 0.055441344000000024,
+      "B_calls": 3,
+      "observation": [
+        0.18950437317784258,
+        0.19300960477431067,
+        1.0
+      ],
+      "B_continuous": 139.57020435182048,
+      "B_recorded": 140.0
+    },
+    {
+      "frame_index_zero_based": 396,
+      "iteration": 396,
+      "frame_end_time": 0.1181097,
+      "B_calls": 4,
+      "observation": [
+        0.21455938697318008,
+        0.25712768913233314,
+        1.0
+      ],
+      "B_continuous": 159.08388164966934,
+      "B_recorded": 159.0
+    },
+    {
+      "frame_index_zero_based": 687,
+      "iteration": 687,
+      "frame_end_time": 0.22006997400000003,
+      "B_calls": 5,
+      "observation": [
+        0.21329639889196675,
+        0.24667915779872301,
+        1.0
+      ],
+      "B_continuous": 145.54894094623572,
+      "B_recorded": 146.0
+    },
+    {
+      "frame_index_zero_based": 1090,
+      "iteration": 1090,
+      "frame_end_time": 0.3813233229999998,
+      "B_calls": 6,
+      "observation": [
+        0.2040133779264214,
+        0.18517948362341954,
+        1.0
+      ],
+      "B_continuous": 152.63080069655803,
+      "B_recorded": 153.0
+    },
+    {
+      "frame_index_zero_based": 1867,
+      "iteration": 1867,
+      "frame_end_time": 0.7520659170000005,
+      "B_calls": 7,
+      "observation": [
+        0.20239190432382706,
+        0.21672365476713304,
+        1.0
+      ],
+      "B_continuous": 125.43189707651203,
+      "B_recorded": 125.0
+    }
+  ],
+  "selected_development_actions_all_match": true,
+  "sweep_points": 201,
+  "L_B_domain": [
+    0,
+    1
+  ],
+  "step": 0.005,
+  "max_group_sum_error": 2.220446049250313e-16,
+  "source_files": [
+    {
+      "path": "models/rules/flit_dec88a3e.model"
+    },
+    {
+      "path": "models/rules/flit_dec88a3e.model.json"
+    },
+    {
+      "path": "/home/hu/ws_fuzzy/visualization/training/runs/pd2_firstcost_v3_g13_train2/development/ep000128/242000.json"
+    },
+    {
+      "path": "/home/hu/ws_fuzzy/visualization/training/runs/pd2_firstcost_v3_g13_train2/config.json"
+    }
+  ]
+}
