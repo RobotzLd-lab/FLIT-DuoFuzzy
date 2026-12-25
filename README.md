@@ -8,7 +8,7 @@
   <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy/"><img src="figures/readme/badges/website.svg" alt="Project website"></a>
   <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy/#results"><img src="figures/readme/badges/experiments.svg" alt="Interactive experiments"></a>
   <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy/#video"><img src="figures/readme/badges/video.svg" alt="Video"></a>
-  <a href="https://robotzld-lab.github.io/FLIT-DuoFuzzy/#paper"><img src="figures/readme/badges/paper.svg" alt="Paper"></a>
+  <a href="https://arxiv.org/abs/2612.40455"><img src="figures/readme/badges/paper.svg" alt="Paper"></a>
   <br>
   <a href="#how-it-works"><img src="figures/readme/badges/actors.svg" alt="2 fuzzy actors"></a>
   <a href="#models-and-code"><img src="figures/readme/badges/models.svg" alt="trained models"></a>
@@ -24,7 +24,7 @@ At each step, a motion planner must decide **how many states to sample** and **h
 
 FLIT\* uses rejected samples to inform both decisions. **B-Net** sets the size of the next batch. **K-Net** scales the number of neighbors to query at a vertex. Both are Takagi–Sugeno–Kang (TSK) fuzzy actors trained with **Deep Deterministic Policy Gradient (DDPG)**. They share rewards when the planner finds or improves a path.
 
-[Installation](#dependencies-and-installation) · [Simple usage](#simple-usage) · [Method](#how-it-works) · [Experiments](#experiments) · [Models and code](#models-and-code) · [FAQ](#faq) · [Manuscript](#manuscript) · [Citation](#citation)
+[Installation](#dependencies-and-installation) · [Simple usage](#simple-usage) · [Method](#how-it-works) · [Experiments](#experiments) · [Models and code](#models-and-code) · [FAQ](#faq) · [Paper on arXiv](https://arxiv.org/abs/2612.40455) · [Citation](#citation)
 
 ## Dependencies and installation
 
@@ -302,14 +302,18 @@ The inputs summarize sampling outcomes and the informed region. Robot dimension 
 
 The [policy example](#simple-usage) and command-line help work with Python alone. For full training, see the [native workspace requirements](#dependencies-and-installation).
 
-## Manuscript
-
-**[Duo-Branch Fuzzy System via DDPG with Shared Rewards for Batch and Neighbor Decisions in Motion Planning](https://robotzld-lab.github.io/FLIT-DuoFuzzy/assets/FLIT.pdf?v=02f86aebddc3)**
-
-Liding Zhang, Jiawen Hu, Teng Sun, Fan Wu, Zhenshan Bing, Jian Huang, Zhonghua Miao, and Alois Knoll
-
-[Read the PDF](https://robotzld-lab.github.io/FLIT-DuoFuzzy/assets/FLIT.pdf?v=02f86aebddc3) · [Explore the experiments](https://robotzld-lab.github.io/FLIT-DuoFuzzy/#results)
-
-Figures 1, 2, 5, and 6 and the simulation results in Table III come from the manuscript. The reported measurements are from the original experiments and have not been rerun with the current defaults. The opening animation uses the exported policy linked in [Simple usage](#simple-usage).
-
 ## Citation
+
+```bibtex
+@misc{zhang2026duobranchfuzzyddpgshared,
+  title         = {Duo-Branch Fuzzy System via {DDPG} with Shared Rewards
+                   for Batch and Neighbor Decisions in Motion Planning},
+  author        = {Liding Zhang and Jiawen Hu and Teng Sun and Fan Wu and
+                   Zhenshan Bing and Jian Huang and Zhonghua Miao and Alois Knoll},
+  year          = {2026},
+  eprint        = {2612.40455},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.40455}
+}
+```
