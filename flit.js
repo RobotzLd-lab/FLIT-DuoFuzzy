@@ -156,12 +156,25 @@
  one('#fl-draw').addEventListener('click', replay);
  autoReplay = new IntersectionObserver(([entry]) => { if (entry.isIntersecting) replay(); }, {threshold:.35});
  autoReplay.observe(one('.fl-pair'));
- const cite=one('#fl-cite'),citation=one('.fl-citation');
- cite.addEventListener('click',()=>{citation.hidden=!citation.hidden;cite.setAttribute('aria-expanded',String(!citation.hidden))});
- one('#fl-copy').addEventListener('click',async()=>{
-  const val=one('#fl-bib').textContent;
-  try{await navigator.clipboard.writeText(val);one('#fl-copy-msg').textContent=I(' Copied.',' 已复制。')}
-  catch{const range=document.createRange();range.selectNodeContents(one('#fl-bib'));const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);one('#fl-copy-msg').textContent=I(' Citation selected.',' 已选中引用。')}
+ const copy=one('#fl-copy'), message=one('#fl-copy-msg');
+ let clearMessage;
+ copy.addEventListener('click',async()=>{
+   const bib=one('#fl-bib');
+   let copied=false;
+   try{
+     await navigator.clipboard.writeText(bib.textContent);
+     copied=true;
+   }catch{
+     const range=document.createRange(), selection=window.getSelection();
+     range.selectNodeContents(bib);
+     selection.removeAllRanges();
+     selection.addRange(range);
+     try{copied=document.execCommand('copy')}catch{}
+     if(copied) selection.removeAllRanges();
+   }
+   message.textContent=copied?I('Copied','已复制'):I('Selected — copy manually','已选中，请手动复制');
+   clearTimeout(clearMessage);
+   clearMessage=setTimeout(()=>{message.textContent=''},2600);
  });
  let ticking=false;
  function navStatus(){
