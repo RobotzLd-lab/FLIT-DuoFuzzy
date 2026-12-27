@@ -58,13 +58,12 @@
     let difference;
     if(second===null) difference=tr("The baseline median is infinite. FLIT* has a finite median.","该基线在这项指标上的中位数为无穷大，FLIT* 的中位数为有限值。");
     else if(metric===4) {
-      const points=first-second;
-      difference=points===0?tr("Both planners solved "+first+" of 100 runs.","两个规划器均在 100 次运行中成功 "+first+" 次。"):
-        tr("FLIT* solved "+points+" more of the 100 runs (+"+points+" percentage points).","FLIT* 在 100 次运行中多成功 "+points+" 次，成功率高出 "+points+" 个百分点。");
+      difference=first===second?tr("Both planners achieved a success rate of <strong>"+first+"%</strong>.","两个规划器的成功率均为 <strong>"+first+"%</strong>。"):
+        tr("FLIT* improved the success rate from <strong>"+second+"%</strong> to <strong>"+first+"%</strong>.","FLIT* 将成功率从 <strong>"+second+"%</strong> 提升至 <strong>"+first+"%</strong>。");
     } else {
-      const reduction=(1-first/second)*100,delta=(second-first).toFixed(4),pct=reduction.toFixed(2)+"%";
-      difference=metric===1?tr("FLIT* reduced median initial path time by <strong>"+delta+" s ("+pct+")</strong>.","FLIT* 的初始路径时间中位数缩短 <strong>"+delta+" 秒（"+pct+"）</strong>。"):
-        tr("FLIT* reduced median "+(metric===2?"initial":"final")+" path cost by <strong>"+delta+" ("+pct+")</strong>.","FLIT* 的"+(metric===2?"初始":"最终")+"路径代价中位数降低 <strong>"+delta+"（"+pct+"）</strong>。");
+      const pct=((1-first/second)*100).toFixed(2)+"%";
+      difference=metric===1?tr("FLIT* improved median initial path time by <strong>"+pct+"</strong>.","FLIT* 的初始路径时间中位数改善了 <strong>"+pct+"</strong>。"):
+        tr("FLIT* improved median "+(metric===2?"initial":"final")+" path cost by <strong>"+pct+"</strong>.","FLIT* 的"+(metric===2?"初始":"最终")+"路径代价中位数改善了 <strong>"+pct+"</strong>。");
     }
     const choices=Object.fromEntries(data.filter(r=>r[0]!=="FLIT*").map(r=>[r[0],r[0]]));
     return '<div class="rx-compare-panel"><h4>'+tr("Compare with FLIT*","与 FLIT* 比较")+'</h4><div class="rx-compare-inputs">'+
